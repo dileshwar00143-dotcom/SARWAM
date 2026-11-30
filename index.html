@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SARWAM - हर जरूरी जानकारी, एक ही जगह</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
+header{background:#102b52;color:white;padding:24px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:30px;font-weight:bold;letter-spacing:2px}
+header p{margin:5px 0;color:#dceaff}
+.hero{text-align:center;padding:55px 18px;background:linear-gradient(120deg,#123b70,#087eaa);color:white}
+.hero h1{font-size:34px;margin:0 0 12px}
+.hero p{font-size:17px}
+.search{max-width:600px;margin:25px auto 0;display:flex;gap:8px}
+.search input{flex:1;padding:15px;border:0;border-radius:8px;font-size:16px;min-width:0}
+.search button{padding:14px 20px;border:0;border-radius:8px;background:#ffca28;font-weight:bold;cursor:pointer}
+main{max-width:1150px;margin:auto;padding:30px 18px}
+h2{color:#123b70}
+.intro{text-align:center;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:white;border-radius:12px;padding:22px;border:1px solid #e1e8f0;box-shadow:0 3px 12px #102b5210;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 7px 18px #102b5220}
+.card .emoji{font-size:30px}
+.card h3{margin:12px 0 7px;color:#123b70}
+.card p{font-size:14px;color:#64748b;line-height:1.5}
+.card a{color:#087eaa;font-weight:bold;text-decoration:none}
+.notice{margin-top:28px;background:#e7f3ff;padding:20px;border-radius:10px;line-height:1.6}
+footer{text-align:center;background:#102b52;color:white;padding:25px;margin-top:30px}
+footer a{color:#ffda65}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">SARWAM</div>
+  <p>हर जरूरी जानकारी, एक ही जगह।</p>
+ </div>
+ <div>भारत के लिए डिजिटल जानकारी मंच</div>
+</header>
+
+<section class="hero">
+ <h1>आपकी रोज़मर्रा की डिजिटल दुनिया का साथी</h1>
+ <p>सरकारी जानकारी, शिक्षा, खबरें और जरूरी सेवाएँ — एक ही जगह।</p>
+ <div class="search">
+  <input id="searchInput" type="search" placeholder="योजना, नौकरी, शिक्षा या सेवा खोजें...">
+  <button onclick="searchCards()">खोजें</button>
+ </div>
+</section>
+
+<main>
+ <section class="intro">
+  <h2>भारत की 15 प्रमुख सेवाएँ और विभाग</h2>
+  <p>अपनी जरूरत की जानकारी चुनें। आधिकारिक वेबसाइट पर जाने से पहले जानकारी की पुष्टि जरूर करें।</p>
+ </section>
+
+ <section class="grid" id="cards">
+  <article class="card"><div class="emoji">🏛️</div><h3>सरकारी योजनाएँ</h3><p>केंद्र और राज्य सरकार की योजनाओं की जानकारी।</p><a href="https://www.myscheme.gov.in/" target="_blank">योजनाएँ देखें →</a></article>
+  <article class="card"><div class="emoji">💼</div><h3>सरकारी नौकरी</h3><p>भर्ती, आवेदन और रोजगार से जुड़ी जानकारी।</p><a href="https://www.ncs.gov.in/" target="_blank">नौकरी देखें →</a></article>
+  <article class="card"><div class="emoji">📰</div><h3>आज की खबरें</h3><p>देश और राज्यों की महत्वपूर्ण खबरों के लिए।</p><a href="https://www.pib.gov.in/" target="_blank">आधिकारिक समाचार →</a></article>
+  <article class="card"><div class="emoji">🎓</div><h3>शिक्षा और रिजल्ट</h3><p>परीक्षा, परिणाम और शिक्षा संबंधी जानकारी।</p><a href="https://www.education.gov.in/" target="_blank">शिक्षा पोर्टल →</a></article>
+  <article class="card"><div class="emoji">📱</div><h3>ऑनलाइन सेवाएँ</h3><p>डिजिटल दस्तावेज और नागरिक सेवाएँ।</p><a href="https://www.umang.gov.in/" target="_blank">UMANG खोलें →</a></article>
+  <article class="card"><div class="emoji">🌾</div><h3>कृषि और किसान</h3><p>किसान योजनाएँ और कृषि संबंधी जानकारी।</p><a href="https://pmkisan.gov.in/" target="_blank">PM-KISAN →</a></article>
+  <article class="card"><div class="emoji">🏥</div><h3>स्वास्थ्य</h3><p>स्वास्थ्य सेवाओं और सरकारी योजनाओं की जानकारी।</p><a href="https://mohfw.gov.in/" target="_blank">स्वास्थ्य मंत्रालय →</a></article>
+  <article class="card"><div class="emoji">🏦</div><h3>बैंकिंग और वित्त</h3><p>वित्तीय सेवाओं और सरकारी वित्तीय जानकारी के लिए।</p><a href="https://financialservices.gov.in/" target="_blank">वित्तीय सेवाएँ →</a></article>
+  <article class="card"><div class="emoji">🏠</div><h3>आवास और शहरी विकास</h3><p>आवास और शहरी विकास की योजनाएँ।</p><a href="https://pmay-urban.gov.in/" target="_blank">आवास पोर्टल →</a></article>
+  <article class="card"><div class="emoji">⚖️</div><h3>कानून और न्याय</h3><p>न्याय और कानूनी सेवाओं की जानकारी।</p><a href="https://doj.gov.in/" target="_blank">न्याय विभाग →</a></article>
+  <article class="card"><div class="emoji">🚆</div><h3>यात्रा और परिवहन</h3><p>यात्रा और परिवहन संबंधी सरकारी सेवाएँ।</p><a href="https://parivahan.gov.in/" target="_blank">परिवहन पोर्टल →</a></article>
+  <article class="card"><div class="emoji">👩‍👧</div><h3>महिला और बाल विकास</h3><p>महिलाओं और बच्चों के लिए सरकारी जानकारी।</p><a href="https://wcd.gov.in/" target="_blank">विभाग देखें →</a></article>
+  <article class="card"><div class="emoji">🌳</div><h3>पर्यावरण</h3><p>पर्यावरण और प्राकृतिक संसाधनों की जानकारी।</p><a href="https://moef.gov.in/" target="_blank">पर्यावरण मंत्रालय →</a></article>
+  <article class="card"><div class="emoji">🏢</div><h3>व्यापार और उद्योग</h3><p>उद्योग, उद्यम और व्यापार संबंधी जानकारी।</p><a href="https://www.msme.gov.in/" target="_blank">MSME पोर्टल →</a></article>
+  <article class="card"><div class="emoji">🤝</div><h3>सामाजिक कल्याण</h3><p>सामाजिक सुरक्षा और जनकल्याण योजनाएँ।</p><a href="https://socialjustice.gov.in/" target="_blank">कल्याण विभाग →</a></article>
+ </section>
+
+ <div class="notice">
+  <strong>महत्वपूर्ण सूचना:</strong><br>
+  SARWAM एक स्वतंत्र सूचना मंच है। यह भारत सरकार की आधिकारिक वेबसाइट नहीं है। योजनाओं, भर्ती और आवेदन की अंतिम जानकारी संबंधित सरकारी वेबसाइट से जाँचें।
+ </div>
+</main>
+
+<footer>
+ <strong>SARWAM</strong><br>
+ हर जरूरी जानकारी, एक ही जगह।<br>
+ <small>भारत के नागरिकों के लिए एक स्वतंत्र डिजिटल सूचना मंच।</small>
+</footer>
+
+<script>
+function searchCards(){
+ const q=document.getElementById('searchInput').value.trim().toLowerCase();
+ document.querySelectorAll('.card').forEach(card=>{
+  card.classList.toggle('hidden',!card.innerText.toLowerCase().includes(q));
+ });
+}
+document.getElementById('searchInput').addEventListener('input',searchCards);
+</script>
+</body>
+</html>
