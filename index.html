@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SARWAM - हर जरूरी जानकारी, एक ही जगह</title>
 <meta name="description" content="SARWAM भारत के नागरिकों के लिए सरकारी योजनाओं, नौकरी, शिक्षा, समाचार और जरूरी सेवाओं का स्वतंत्र डिजिटल सूचना मंच।">
+<meta name="theme-color" content="#102b52">
 
 <style>
 *{box-sizing:border-box}
@@ -14,7 +15,7 @@ header{background:#102b52;color:white;padding:20px 6%;display:flex;justify-conte
 header p{margin:5px 0;color:#dceaff}
 .hero{text-align:center;padding:48px 18px;background:linear-gradient(120deg,#123b70,#087eaa);color:white}
 .hero h1{font-size:32px;margin:0 0 12px}
-.hero p{font-size:17px}
+.hero p{font-size:17px;line-height:1.6}
 .search{max-width:650px;margin:25px auto 0;display:flex;gap:8px}
 .search input{flex:1;padding:15px;border:0;border-radius:8px;font-size:16px;min-width:0}
 .search button,.back-button{padding:13px 20px;border:0;border-radius:8px;background:#ffca28;font-weight:bold;cursor:pointer}
@@ -30,12 +31,12 @@ h2{color:#123b70}
 .card p{font-size:14px;color:#64748b;line-height:1.6}
 .card a,.detail-link{color:#087eaa;font-weight:bold;text-decoration:none}
 .card a:hover,.detail-link:hover{text-decoration:underline}
-.open-page{display:inline-block;margin-top:10px;padding:9px 13px;background:#e8f3ff;border-radius:7px;color:#07558b;font-weight:bold;text-decoration:none;font-size:14px}
+.open-page{display:inline-block;margin-top:10px;padding:9px 13px;background:#e8f3ff;border-radius:7px;color:#07558b!important;font-weight:bold;text-decoration:none;font-size:14px}
 .update-time{text-align:center;color:#64748b;font-size:13px;margin-top:15px}
 .live-label{display:inline-block;background:#e8f7ed;color:#16733a;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;margin-bottom:10px}
 .notice{margin-top:28px;background:#e7f3ff;padding:20px;border-radius:10px;line-height:1.7}
 .hidden{display:none!important}
-footer{text-align:center;background:#102b52;color:white;padding:25px;margin-top:30px}
+footer{text-align:center;background:#102b52;color:white;padding:25px;margin-top:30px;line-height:1.8}
 footer a{color:#ffda65}
 #departmentPage{display:none}
 .detail-header{background:white;border-radius:14px;padding:25px;margin-bottom:20px;border:1px solid #e1e8f0}
@@ -47,12 +48,15 @@ footer a{color:#ffda65}
 .detail-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 .detail-actions a{display:inline-block;background:#087eaa;color:white;padding:12px 16px;border-radius:8px;text-decoration:none;font-weight:bold}
 .back-button{margin-bottom:18px;background:#e3efff;color:#123b70}
-.small-note{font-size:13px;color:#64748b}
+.small-note{font-size:13px;color:#64748b;line-height:1.7}
+.empty-message{background:white;padding:20px;border-radius:10px;color:#64748b}
 @media(max-width:600px){
  .hero h1{font-size:25px}
  header{padding:18px}
  .search button{padding:12px}
  .search input{width:60%}
+ main{padding:20px 13px}
+ .detail-box{padding:17px}
 }
 </style>
 </head>
@@ -77,7 +81,6 @@ footer a{color:#ffda65}
 </section>
 
 <main>
-
 <div id="homePage">
 
 <section class="section">
@@ -90,19 +93,19 @@ footer a{color:#ffda65}
    <div class="emoji">📰</div>
    <h3>आज की खबरें</h3>
    <p>केंद्र सरकार की घोषणाएँ और समाचार।</p>
-   <a href="https://www.pib.gov.in/" target="_blank" rel="noopener">ताजा समाचार देखें →</a>
+   <a href="https://www.pib.gov.in/" target="_blank" rel="noopener noreferrer">ताजा समाचार देखें →</a>
   </article>
   <article class="card">
    <div class="emoji">💼</div>
    <h3>सरकारी नौकरी अलर्ट</h3>
    <p>रोजगार और नई भर्ती की जानकारी।</p>
-   <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">नौकरी देखें →</a>
+   <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener noreferrer">नौकरी देखें →</a>
   </article>
   <article class="card">
    <div class="emoji">🏛️</div>
    <h3>नई सरकारी योजनाएँ</h3>
    <p>केंद्र और राज्य सरकार की योजनाएँ खोजें।</p>
-   <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">योजनाएँ देखें →</a>
+   <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener noreferrer">योजनाएँ देखें →</a>
   </article>
  </div>
 </section>
@@ -118,25 +121,25 @@ footer a{color:#ffda65}
    <div class="emoji">🇮🇳</div>
    <h3>केंद्र सरकार अपडेट</h3>
    <p>केंद्र सरकार की घोषणाएँ और महत्वपूर्ण सूचनाएँ।</p>
-   <a href="https://www.pib.gov.in/" target="_blank" rel="noopener">अपडेट देखें →</a>
+   <a href="https://www.pib.gov.in/" target="_blank" rel="noopener noreferrer">अपडेट देखें →</a>
   </article>
   <article class="card">
    <div class="emoji">📋</div>
    <h3>नई भर्ती और रोजगार</h3>
    <p>रोजगार सेवाएँ और सरकारी नौकरी की जानकारी।</p>
-   <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">रोजगार देखें →</a>
+   <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener noreferrer">रोजगार देखें →</a>
   </article>
   <article class="card">
    <div class="emoji">🎯</div>
    <h3>योजना अपडेट</h3>
    <p>सरकारी योजनाओं की पात्रता और आवेदन संबंधी जानकारी।</p>
-   <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">योजनाएँ खोजें →</a>
+   <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener noreferrer">योजनाएँ खोजें →</a>
   </article>
   <article class="card">
    <div class="emoji">🌾</div>
    <h3>छत्तीसगढ़ अपडेट</h3>
    <p>छत्तीसगढ़ शासन की खबरें और सरकारी सूचनाएँ।</p>
-   <a href="https://dprcg.gov.in/" target="_blank" rel="noopener">राज्य समाचार देखें →</a>
+   <a href="https://dprcg.gov.in/" target="_blank" rel="noopener noreferrer">राज्य समाचार देखें →</a>
   </article>
  </div>
  <p class="update-time" id="pageViewTime"></p>
@@ -165,7 +168,7 @@ footer a{color:#ffda65}
    <div class="emoji">🏛️</div>
    <h3>जनसंपर्क विभाग</h3>
    <p>छत्तीसगढ़ शासन की प्रेस विज्ञप्तियाँ और सरकारी समाचार।</p>
-   <a href="https://dprcg.gov.in/" target="_blank" rel="noopener">आधिकारिक अपडेट देखें →</a>
+   <a href="https://dprcg.gov.in/" target="_blank" rel="noopener noreferrer">आधिकारिक अपडेट देखें →</a>
   </article>
  </div>
 </section>
@@ -202,13 +205,52 @@ footer a{color:#ffda65}
 <script>
 
 const departments = [
+
 {
-id:"schemes",emoji:"🏛️",name:"सरकारी योजनाएँ",
+id:"schemes",
+emoji:"🏛️",
+name:"सरकारी योजनाएँ",
 desc:"केंद्र और राज्य सरकार की योजनाओं, पात्रता, लाभ और आवेदन की जानकारी।",
-about:"सरकारी योजनाओं का उद्देश्य नागरिकों तक सहायता, सुविधाएँ और अवसर पहुँचाना है। इस पेज से आप विभिन्न सरकारी योजनाओं की जानकारी खोज सकते हैं।",
-services:["योजना की पात्रता की जानकारी","योजना के लाभ और जरूरी दस्तावेज","आवेदन प्रक्रिया की जानकारी","केंद्र और राज्य की योजनाओं की खोज"],
-links:[["MyScheme - सरकारी योजना खोजें","https://www.myscheme.gov.in/"],["राष्ट्रीय पोर्टल","https://www.india.gov.in/"]]
+about:"सरकारी योजनाओं का उद्देश्य नागरिकों तक सहायता, सुविधाएँ और अवसर पहुँचाना है। यहाँ प्रमुख योजनाओं और आधिकारिक पोर्टल की जानकारी मिलेगी।",
+services:[
+"योजना की पात्रता की जानकारी",
+"योजना के लाभ और जरूरी दस्तावेज",
+"आवेदन प्रक्रिया की जानकारी",
+"केंद्र और राज्य की योजनाओं की खोज"
+],
+featuredSchemes:[
+{
+title:"प्रधानमंत्री किसान सम्मान निधि",
+description:"किसानों के लिए आर्थिक सहायता योजना।",
+url:"https://pmkisan.gov.in/"
 },
+{
+title:"प्रधानमंत्री आवास योजना ग्रामीण",
+description:"ग्रामीण परिवारों के लिए आवास योजना।",
+url:"https://pmayg.nic.in/"
+},
+{
+title:"आयुष्मान भारत PM-JAY",
+description:"स्वास्थ्य योजना और लाभार्थी जानकारी।",
+url:"https://pmjay.gov.in/"
+},
+{
+title:"राष्ट्रीय छात्रवृत्ति पोर्टल",
+description:"विद्यार्थियों के लिए छात्रवृत्ति जानकारी।",
+url:"https://scholarships.gov.in/"
+},
+{
+title:"MyScheme",
+description:"केंद्र और राज्य की सरकारी योजनाएँ खोजें।",
+url:"https://www.myscheme.gov.in/"
+}
+],
+links:[
+["MyScheme - सरकारी योजना खोजें","https://www.myscheme.gov.in/"],
+["राष्ट्रीय पोर्टल","https://www.india.gov.in/"]
+]
+},
+
 {
 id:"jobs",emoji:"💼",name:"सरकारी नौकरी",
 desc:"सरकारी भर्ती, रोजगार, आवेदन और नौकरी अलर्ट।",
@@ -216,6 +258,7 @@ about:"सरकारी और निजी रोजगार से जु�
 services:["नई भर्ती की जानकारी","रोजगार पंजीयन और सेवाएँ","आवेदन और पात्रता की जानकारी","भर्ती अधिसूचना और परीक्षा अपडेट"],
 links:[["National Career Service","https://www.ncs.gov.in/"],["संघ लोक सेवा आयोग","https://upsc.gov.in/"],["कर्मचारी चयन आयोग","https://ssc.gov.in/"]]
 },
+
 {
 id:"news",emoji:"📰",name:"आज की खबरें",
 desc:"देश और राज्यों की सरकारी घोषणाएँ तथा समाचार।",
@@ -223,6 +266,7 @@ about:"यहाँ सरकारी घोषणाओं और आधिक
 services:["केंद्र सरकार की प्रेस विज्ञप्तियाँ","राज्य सरकार के समाचार","सरकारी घोषणाएँ","महत्वपूर्ण सार्वजनिक सूचनाएँ"],
 links:[["प्रेस सूचना ब्यूरो (PIB)","https://www.pib.gov.in/"],["भारत का राष्ट्रीय पोर्टल","https://www.india.gov.in/"]]
 },
+
 {
 id:"education",emoji:"🎓",name:"शिक्षा और रिजल्ट",
 desc:"परीक्षा, परिणाम, छात्रवृत्ति और शिक्षा संबंधी जानकारी।",
@@ -230,6 +274,7 @@ about:"विद्यार्थियों और अभिभावको�
 services:["शिक्षा मंत्रालय की जानकारी","परीक्षा और परिणाम पोर्टल","छात्रवृत्ति संबंधी जानकारी","स्कूल और उच्च शिक्षा अपडेट"],
 links:[["शिक्षा मंत्रालय","https://www.education.gov.in/"],["राष्ट्रीय छात्रवृत्ति पोर्टल","https://scholarships.gov.in/"],["National Testing Agency","https://nta.ac.in/"]]
 },
+
 {
 id:"digital",emoji:"📱",name:"ऑनलाइन सेवाएँ",
 desc:"डिजिटल दस्तावेज, नागरिक सेवाएँ और ऑनलाइन सुविधाएँ।",
@@ -237,13 +282,15 @@ about:"नागरिकों के लिए विभिन्न सरक
 services:["डिजिटल सरकारी सेवाएँ","डिजिटल दस्तावेज की सुविधा","नागरिक सेवाओं की जानकारी","ऑनलाइन आवेदन पोर्टल"],
 links:[["UMANG","https://www.umang.gov.in/"],["DigiLocker","https://www.digilocker.gov.in/"],["राष्ट्रीय पोर्टल","https://www.india.gov.in/"]]
 },
+
 {
 id:"agriculture",emoji:"🌾",name:"कृषि और किसान",
 desc:"किसान योजनाएँ, कृषि सेवाएँ और खेती संबंधी जानकारी।",
 about:"किसानों के लिए सरकारी योजनाओं, कृषि सेवाओं और विभागीय सूचनाओं के उपयोगी लिंक।",
 services:["किसान सम्मान निधि की जानकारी","कृषि योजनाएँ और सहायता","कृषि विभाग की सूचनाएँ","किसान सेवाएँ और पोर्टल"],
-links:[["PM-KISAN","https://pmkisan.gov.in/"],["कृषि एवं किसान कल्याण विभाग","https://agriwelfare.gov.in/"],["किसान कॉल सेंटर जानकारी","https://mkisan.gov.in/"]]
+links:[["PM-KISAN","https://pmkisan.gov.in/"],["कृषि एवं किसान कल्याण विभाग","https://agriwelfare.gov.in/"],["किसान पोर्टल","https://mkisan.gov.in/"]]
 },
+
 {
 id:"health",emoji:"🏥",name:"स्वास्थ्य",
 desc:"स्वास्थ्य सेवाएँ, सरकारी अस्पताल और स्वास्थ्य योजनाएँ।",
@@ -251,6 +298,7 @@ about:"स्वास्थ्य और परिवार कल्याण 
 services:["स्वास्थ्य मंत्रालय की जानकारी","राष्ट्रीय स्वास्थ्य योजनाएँ","स्वास्थ्य सेवाओं की जानकारी","जन स्वास्थ्य संबंधी सूचनाएँ"],
 links:[["स्वास्थ्य एवं परिवार कल्याण मंत्रालय","https://mohfw.gov.in/"],["आयुष्मान भारत","https://pmjay.gov.in/"],["राष्ट्रीय स्वास्थ्य मिशन","https://nhm.gov.in/"]]
 },
+
 {
 id:"finance",emoji:"🏦",name:"बैंकिंग और वित्त",
 desc:"बैंकिंग, वित्तीय सेवाएँ और सरकारी वित्तीय जानकारी।",
@@ -258,6 +306,7 @@ about:"बैंकिंग और वित्तीय सेवाओं स
 services:["वित्तीय सेवा विभाग की जानकारी","बैंकिंग संबंधी सरकारी सूचनाएँ","वित्तीय समावेशन योजनाएँ","वित्त मंत्रालय की घोषणाएँ"],
 links:[["वित्तीय सेवा विभाग","https://financialservices.gov.in/"],["वित्त मंत्रालय","https://finmin.gov.in/"],["भारतीय रिजर्व बैंक","https://www.rbi.org.in/"]]
 },
+
 {
 id:"housing",emoji:"🏠",name:"आवास और शहरी विकास",
 desc:"आवास योजनाएँ, शहरी विकास और नागरिक सुविधाएँ।",
@@ -265,6 +314,7 @@ about:"ग्रामीण और शहरी आवास तथा वि�
 services:["प्रधानमंत्री आवास योजना - शहरी","ग्रामीण आवास योजना की जानकारी","शहरी विकास कार्यक्रम","आवास संबंधी सरकारी सूचनाएँ"],
 links:[["आवास एवं शहरी कार्य मंत्रालय","https://mohua.gov.in/"],["PMAY Urban","https://pmay-urban.gov.in/"],["ग्रामीण विकास मंत्रालय","https://rural.gov.in/"]]
 },
+
 {
 id:"justice",emoji:"⚖️",name:"कानून और न्याय",
 desc:"न्याय व्यवस्था, कानूनी सेवाएँ और सरकारी जानकारी।",
@@ -272,6 +322,7 @@ about:"कानून, न्यायालय और नागरिकों
 services:["न्याय विभाग की जानकारी","न्यायालय संबंधी सेवाएँ","कानूनी सहायता की जानकारी","सरकारी कानूनी सूचनाएँ"],
 links:[["न्याय विभाग","https://doj.gov.in/"],["ई-कोर्ट्स","https://ecourts.gov.in/"],["NALSA कानूनी सहायता","https://nalsa.gov.in/"]]
 },
+
 {
 id:"transport",emoji:"🚆",name:"यात्रा और परिवहन",
 desc:"वाहन, ड्राइविंग लाइसेंस और परिवहन सेवाएँ।",
@@ -279,6 +330,7 @@ about:"सड़क परिवहन और वाहन संबंधी �
 services:["ड्राइविंग लाइसेंस सेवाएँ","वाहन पंजीयन की जानकारी","परिवहन नियम और सूचनाएँ","ऑनलाइन परिवहन सेवाएँ"],
 links:[["Parivahan Sewa","https://parivahan.gov.in/"],["सड़क परिवहन मंत्रालय","https://morth.nic.in/"],["भारतीय रेलवे","https://indianrailways.gov.in/"]]
 },
+
 {
 id:"women",emoji:"👩‍👧",name:"महिला और बाल विकास",
 desc:"महिलाओं, बच्चों और परिवारों के लिए सरकारी जानकारी।",
@@ -286,6 +338,7 @@ about:"महिला सशक्तिकरण, बाल विकास �
 services:["महिला कल्याण योजनाएँ","बाल विकास सेवाएँ","पोषण संबंधी कार्यक्रम","महिला एवं बाल विकास विभाग की सूचनाएँ"],
 links:[["महिला एवं बाल विकास मंत्रालय","https://wcd.gov.in/"],["पोषण अभियान","https://poshanabhiyaan.gov.in/"]]
 },
+
 {
 id:"environment",emoji:"🌳",name:"पर्यावरण",
 desc:"पर्यावरण संरक्षण, वन और प्राकृतिक संसाधन।",
@@ -293,6 +346,7 @@ about:"पर्यावरण संरक्षण और प्राकृ�
 services:["पर्यावरण संबंधी सरकारी सूचनाएँ","वन और वन्यजीव संरक्षण","प्रदूषण नियंत्रण की जानकारी","जलवायु और पर्यावरण कार्यक्रम"],
 links:[["पर्यावरण, वन एवं जलवायु परिवर्तन मंत्रालय","https://moef.gov.in/"],["केंद्रीय प्रदूषण नियंत्रण बोर्ड","https://cpcb.nic.in/"]]
 },
+
 {
 id:"business",emoji:"🏢",name:"व्यापार और उद्योग",
 desc:"MSME, उद्यम पंजीयन और उद्योग संबंधी जानकारी।",
@@ -300,6 +354,7 @@ about:"छोटे व्यवसाय, उद्यमियों और �
 services:["MSME योजनाओं की जानकारी","उद्यम पंजीयन","व्यापार और उद्योग संबंधी सूचनाएँ","उद्यमियों के लिए सरकारी सेवाएँ"],
 links:[["सूक्ष्म, लघु और मध्यम उद्यम मंत्रालय","https://www.msme.gov.in/"],["उद्यम पंजीयन","https://udyamregistration.gov.in/"],["Startup India","https://www.startupindia.gov.in/"]]
 },
+
 {
 id:"welfare",emoji:"🤝",name:"सामाजिक कल्याण",
 desc:"सामाजिक सुरक्षा, सहायता और जनकल्याण योजनाएँ।",
@@ -307,16 +362,23 @@ about:"सामाजिक न्याय और अधिकारिता 
 services:["सामाजिक न्याय विभाग की योजनाएँ","वरिष्ठ नागरिकों से जुड़ी जानकारी","दिव्यांगजन कल्याण की जानकारी","सामाजिक सुरक्षा कार्यक्रम"],
 links:[["सामाजिक न्याय एवं अधिकारिता मंत्रालय","https://socialjustice.gov.in/"],["दिव्यांगजन सशक्तिकरण विभाग","https://depwd.gov.in/"]]
 }
+
 ];
 
 const cardsBox=document.getElementById("departmentCards");
 
 function renderDepartments(){
  cardsBox.innerHTML="";
+
  departments.forEach(dep=>{
   const card=document.createElement("article");
   card.className="card department-card";
-  card.dataset.search=(dep.name+" "+dep.desc+" "+dep.about).toLowerCase();
+
+  card.dataset.search=(
+   dep.name+" "+dep.desc+" "+dep.about+" "+
+   dep.services.join(" ")+" "+
+   (dep.featuredSchemes||[]).map(s=>s.title+" "+s.description).join(" ")
+  ).toLowerCase();
 
   const emoji=document.createElement("div");
   emoji.className="emoji";
@@ -332,6 +394,7 @@ function renderDepartments(){
   link.href="#"+dep.id;
   link.className="open-page";
   link.textContent="विस्तार से देखें →";
+
   link.addEventListener("click",function(e){
    e.preventDefault();
    openDepartment(dep.id);
@@ -371,30 +434,81 @@ function openDepartment(id){
 
  const about=document.createElement("div");
  about.className="detail-box";
+
  const aboutTitle=document.createElement("h2");
  aboutTitle.textContent="इस विभाग के बारे में";
+
  const aboutText=document.createElement("p");
  aboutText.textContent=dep.about;
+
  about.append(aboutTitle,aboutText);
 
  const serviceBox=document.createElement("div");
  serviceBox.className="detail-box";
+
  const serviceTitle=document.createElement("h2");
  serviceTitle.textContent="उपलब्ध जानकारी और सेवाएँ";
+
  const list=document.createElement("ul");
+
  dep.services.forEach(service=>{
   const li=document.createElement("li");
   li.textContent=service;
   list.appendChild(li);
  });
+
  serviceBox.append(serviceTitle,list);
+
+ content.append(header,about,serviceBox);
+
+ // सरकारी योजनाओं के विशेष कार्ड
+ if(dep.featuredSchemes && dep.featuredSchemes.length){
+  const schemeBox=document.createElement("div");
+  schemeBox.className="detail-box";
+
+  const heading=document.createElement("h2");
+  heading.textContent="⭐ प्रमुख सरकारी योजनाएँ";
+
+  const intro=document.createElement("p");
+  intro.textContent="योजना की विस्तृत जानकारी और आवेदन के लिए संबंधित आधिकारिक पोर्टल खोलें।";
+
+  const schemeGrid=document.createElement("div");
+  schemeGrid.className="grid";
+
+  dep.featuredSchemes.forEach(item=>{
+   const card=document.createElement("article");
+   card.className="card";
+
+   const schemeTitle=document.createElement("h3");
+   schemeTitle.textContent=item.title;
+
+   const schemeDesc=document.createElement("p");
+   schemeDesc.textContent=item.description;
+
+   const link=document.createElement("a");
+   link.href=item.url;
+   link.target="_blank";
+   link.rel="noopener noreferrer";
+   link.className="open-page";
+   link.textContent="आधिकारिक जानकारी देखें →";
+
+   card.append(schemeTitle,schemeDesc,link);
+   schemeGrid.appendChild(card);
+  });
+
+  schemeBox.append(heading,intro,schemeGrid);
+  content.appendChild(schemeBox);
+ }
 
  const linkBox=document.createElement("div");
  linkBox.className="detail-box";
+
  const linkTitle=document.createElement("h2");
  linkTitle.textContent="आधिकारिक सरकारी वेबसाइट";
+
  const linkDesc=document.createElement("p");
  linkDesc.textContent="अधिक जानकारी, आवेदन और नवीनतम नियमों के लिए संबंधित सरकारी पोर्टल खोलें।";
+
  const linkList=document.createElement("div");
  linkList.className="detail-actions";
 
@@ -408,12 +522,14 @@ function openDepartment(id){
  });
 
  linkBox.append(linkTitle,linkDesc,linkList);
+ content.appendChild(linkBox);
 
  const note=document.createElement("p");
  note.className="small-note";
- note.textContent="नोट: SARWAM स्वतंत्र सूचना मंच है। आवेदन करने से पहले संबंधित विभाग की आधिकारिक वेबसाइट पर जानकारी की पुष्टि करें।";
+ note.textContent="नोट: SARWAM स्वतंत्र सूचना मंच है। योजनाओं की पात्रता, लाभ, दस्तावेज और आवेदन की अंतिम जानकारी संबंधित सरकारी वेबसाइट पर जाँचें।";
 
- content.append(header,about,serviceBox,linkBox,note);
+ content.appendChild(note);
+
  window.scrollTo(0,0);
  history.replaceState(null,"","#"+dep.id);
 }
@@ -422,6 +538,14 @@ function goHome(){
  document.getElementById("departmentPage").style.display="none";
  document.getElementById("homePage").style.display="block";
  document.getElementById("hero").style.display="block";
+
+ document.querySelectorAll(".department-card").forEach(card=>{
+  card.classList.remove("hidden");
+ });
+
+ document.getElementById("searchInput").value="";
+ document.getElementById("searchStatus").textContent="";
+
  history.replaceState(null,"",window.location.pathname);
  window.scrollTo(0,0);
 }
@@ -444,9 +568,11 @@ document.getElementById("searchInput").addEventListener("input",searchDepartment
 
 function showPageViewTime(){
  const now=new Date();
+
  document.getElementById("pageViewTime").textContent=
   "आपने यह पेज देखा: "+now.toLocaleString("hi-IN",{
-   dateStyle:"medium",timeStyle:"short"
+   dateStyle:"medium",
+   timeStyle:"short"
   });
 }
 
@@ -458,14 +584,17 @@ async function loadSarwamNews(){
   const response=await fetch(
    "https://sarwam-news-api.dileshwar00143.workers.dev/api/news"
   );
+
   if(!response.ok)throw new Error("API error");
 
   const data=await response.json();
+
   if(!data.success||!Array.isArray(data.news)||!data.news.length){
    throw new Error("News unavailable");
   }
 
   box.innerHTML="";
+
   data.news.forEach(item=>{
    const card=document.createElement("article");
    card.className="card";
@@ -476,19 +605,26 @@ async function loadSarwamNews(){
    const date=document.createElement("p");
    date.textContent=item.date||"तारीख उपलब्ध नहीं";
 
-   const link=document.createElement("a");
-   link.textContent="पूरी खबर पढ़ें →";
-   link.href=item.link;
-   link.target="_blank";
-   link.rel="noopener noreferrer";
+   card.append(title,date);
 
-   card.append(title,date,link);
+   if(item.link){
+    const link=document.createElement("a");
+    link.textContent="पूरी खबर पढ़ें →";
+    link.href=item.link;
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    card.appendChild(link);
+   }
+
    box.appendChild(card);
   });
 
-  status.textContent="PIB से समाचार सफलतापूर्वक लोड हुए।";
+  status.textContent="समाचार API से जानकारी प्राप्त हुई।";
+
  }catch(error){
-  box.innerHTML="<article class='card'><p>अभी समाचार उपलब्ध नहीं हैं। कृपया बाद में प्रयास करें।</p></article>";
+  box.innerHTML=
+   "<article class='card'><p>अभी समाचार उपलब्ध नहीं हैं। कृपया बाद में प्रयास करें।</p></article>";
+
   status.textContent="समाचार सेवा अभी उपलब्ध नहीं है।";
  }
 }
