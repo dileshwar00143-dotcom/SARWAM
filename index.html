@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SARWAM - हर जरूरी जानकारी, एक ही जगह</title>
-<meta name="description" content="SARWAM भारत के नागरिकों के लिए सरकारी योजनाओं, नौकरी, शिक्षा, समाचार और जरूरी सेवाओं का स्वतंत्र डिजिटल सूचना मंच है।">
+<meta name="description" content="SARWAM भारत के नागरिकों के लिए सरकारी योजनाओं, नौकरी, शिक्षा, समाचार और जरूरी सेवाओं का स्वतंत्र डिजिटल सूचना मंच।">
 
 <style>
 *{box-sizing:border-box}
@@ -29,10 +30,13 @@ h2{color:#123b70}
 .card h3{margin:12px 0 7px;color:#123b70}
 .card p{font-size:14px;color:#64748b;line-height:1.5}
 .card a{color:#087eaa;font-weight:bold;text-decoration:none}
+.card a:hover{text-decoration:underline}
+.update-time{text-align:center;color:#64748b;font-size:13px;margin-top:15px}
+.live-label{display:inline-block;background:#e8f7ed;color:#16733a;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold;margin-bottom:10px}
 .notice{margin-top:28px;background:#e7f3ff;padding:20px;border-radius:10px;line-height:1.6}
+.hidden{display:none}
 footer{text-align:center;background:#102b52;color:white;padding:25px;margin-top:30px}
 footer a{color:#ffda65}
-.hidden{display:none}
 
 @media(max-width:600px){
  .hero h1{font-size:26px}
@@ -73,7 +77,7 @@ footer a{color:#ffda65}
   <article class="card">
    <div class="emoji">📰</div>
    <h3>आज की खबरें</h3>
-   <p>केंद्र सरकार की ताजा घोषणाएँ और समाचार।</p>
+   <p>केंद्र सरकार की घोषणाएँ और समाचार।</p>
    <a href="https://www.pib.gov.in/" target="_blank" rel="noopener">ताजा समाचार देखें →</a>
   </article>
 
@@ -91,6 +95,47 @@ footer a{color:#ffda65}
    <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">योजनाएँ देखें →</a>
   </article>
  </div>
+</section>
+
+<!-- SARWAM UPDATE DASHBOARD -->
+<section class="section">
+ <div class="intro">
+  <span class="live-label">SARWAM UPDATE CENTER</span>
+  <h2>📢 SARWAM महत्वपूर्ण अपडेट</h2>
+  <p>देश और छत्तीसगढ़ की जरूरी जानकारी के आधिकारिक स्रोत।</p>
+ </div>
+
+ <div class="grid">
+  <article class="card">
+   <div class="emoji">🇮🇳</div>
+   <h3>केंद्र सरकार अपडेट</h3>
+   <p>केंद्र सरकार की घोषणाएँ, प्रेस विज्ञप्तियाँ और महत्वपूर्ण सूचनाएँ।</p>
+   <a href="https://www.pib.gov.in/" target="_blank" rel="noopener">अपडेट देखें →</a>
+  </article>
+
+  <article class="card">
+   <div class="emoji">📋</div>
+   <h3>नई भर्ती और रोजगार</h3>
+   <p>रोजगार सेवाएँ और सरकारी नौकरी से जुड़ी जानकारी।</p>
+   <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">रोजगार देखें →</a>
+  </article>
+
+  <article class="card">
+   <div class="emoji">🎯</div>
+   <h3>योजना अपडेट</h3>
+   <p>सरकारी योजनाओं की पात्रता और आवेदन संबंधी जानकारी।</p>
+   <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">योजनाएँ खोजें →</a>
+  </article>
+
+  <article class="card">
+   <div class="emoji">🌾</div>
+   <h3>छत्तीसगढ़ अपडेट</h3>
+   <p>छत्तीसगढ़ शासन की खबरें और सरकारी सूचनाएँ।</p>
+   <a href="https://dprcg.gov.in/" target="_blank" rel="noopener">राज्य समाचार देखें →</a>
+  </article>
+ </div>
+
+ <p class="update-time" id="pageViewTime">पेज देखने का समय दर्ज हो रहा है...</p>
 </section>
 
 <!-- भारत की 15 प्रमुख सेवाएँ -->
@@ -156,6 +201,18 @@ function searchCards(){
 }
 
 document.getElementById('searchInput').addEventListener('input',searchCards);
+
+function showPageViewTime(){
+ const now=new Date();
+ const formatted=now.toLocaleString('hi-IN',{
+  dateStyle:'medium',
+  timeStyle:'short'
+ });
+ document.getElementById('pageViewTime').textContent=
+  'आपने यह पेज देखा: '+formatted;
+}
+
+showPageViewTime();
 </script>
 
 </body>
