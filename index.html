@@ -200,17 +200,21 @@ let quizSelected = null;
 let quizSaved = false;
 
 function startQuiz(){
- quizIndex=0;
- quizScore=0;
- quizStarted=true;
- quizFinished=false;
- quizSelected=null;
- document.getElementById("quizSaveBtn").disabled=false;
- document.getElementById("quizResult").classList.add("hidden");
- document.getElementById("quizSaveArea").classList.add("hidden");
- document.getElementById("quizFeedback").textContent="";
- document.getElementById("quizName").value="";
- showQuizQuestion();
+  quizIndex = 0;
+  quizScore = 0;
+  quizStarted = true;
+  quizFinished = false;
+  quizSelected = null;
+  quizSaved = false;
+
+  document.getElementById("quizSaveBtn").disabled = false;
+  document.getElementById("quizResult").classList.add("hidden");
+  document.getElementById("quizSaveArea").classList.add("hidden");
+  document.getElementById("quizFeedback").textContent = "";
+  document.getElementById("quizMessage").textContent = "";
+  document.getElementById("quizName").value = "";
+
+  showQuizQuestion();
 }
 
 function showQuizQuestion(){
