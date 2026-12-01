@@ -1,420 +1,499 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123b70">
-<title>SARWAM - हर जरूरी जानकारी, एक ही जगह</title>
-<meta name="description" content="SARWAM भारत के नागरिकों के लिए सरकारी योजनाओं, नौकरी, शिक्षा, समाचार और जरूरी सेवाओं का स्वतंत्र डिजिटल सूचना मंच।">
-<style>
-:root{--blue:#123b70;--cyan:#087eaa;--gold:#ffbd36;--bg:#f4f7fb;--ink:#172033}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-header{background:var(--blue);color:white;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{font-size:27px;font-weight:800;letter-spacing:1px}.logo small{display:block;font-size:12px;font-weight:400;letter-spacing:0}
-nav{display:flex;gap:13px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:14px}
-.hero{background:linear-gradient(120deg,#123b70,#1769aa);color:white;text-align:center;padding:42px 16px}.hero h1{font-size:30px;margin:0 0 8px}
-.container{max-width:1150px;margin:auto;padding:24px 16px}.section{margin:28px 0}.section-title{font-size:22px;color:var(--blue);margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:white;border:1px solid #e5ebf3;border-radius:12px;padding:17px;box-shadow:0 3px 12px #15294b0d}
-.department{cursor:pointer;transition:.15s}.department:hover{transform:translateY(-2px)}.emoji{font-size:29px}
-.card h3{color:var(--blue);margin:7px 0}.small{font-size:13px;color:#68758a}.tag{display:inline-block;background:#eaf2ff;color:#15549b;padding:3px 9px;border-radius:18px;font-size:12px;margin-top:8px}
-.search{display:flex;gap:8px;max-width:620px;margin:18px auto 0}.search input{flex:1;min-width:0;padding:13px;border:0;border-radius:8px;font-size:16px}
-button,.btn{font:inherit;border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;cursor:pointer;text-decoration:none;display:inline-block}
-button.gold{background:var(--gold);color:#172033;font-weight:bold}button.secondary{background:#e8f1fb;color:var(--blue)}button:disabled{opacity:.5;cursor:not-allowed}
-input,textarea,select{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:7px;width:100%;margin:5px 0 10px}
-textarea{min-height:90px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}
-#departmentPage{display:none}.detail-header{background:#eaf2ff;border-radius:12px;padding:20px;margin-bottom:16px}
-.detail-section{margin:16px 0}.detail-section li{margin:7px 0}.links a,.news-item a{color:#075eaa;font-weight:bold}
-.notice{background:#fff8e8;border:1px solid #f2dfb5;padding:14px;border-radius:10px;font-size:14px}
-.news-item{padding:12px 0;border-bottom:1px solid #e7edf5}.news-item:last-child{border:0}
-.status{padding:10px;border-radius:8px;background:#eef4fb;margin:10px 0}.hidden{display:none!important}
-footer{background:#102d52;color:#e5edf7;text-align:center;padding:25px;margin-top:25px}footer a{color:white}
-@media(max-width:600px){header{padding:13px}.hero{padding:32px 13px}.hero h1{font-size:24px}.search{flex-direction:column}.container{padding:18px 12px}}
-</style>
-</head>
-<body>
-<header>
- <div class="logo">SARWAM<small>हर जरूरी जानकारी, एक ही जगह।</small></div>
- <nav><a href="#" onclick="goHome();return false">होम</a><a href="#departments">विभाग</a><a href="#schemes">योजनाएँ</a><a href="#news">समाचार</a><a href="#community">समुदाय</a><a href="#about">हमारे बारे में</a></nav>
-</header>
-<main id="homePage">
- <section class="hero">
-  <h1>आपकी रोज़मर्रा की डिजिटल दुनिया का साथी</h1>
-  <p>सरकारी जानकारी, शिक्षा, खबरें और जरूरी सेवाएँ — एक ही जगह।</p>
-  <strong>भारत के नागरिकों के लिए स्वतंत्र डिजिटल सूचना मंच</strong>
-  <div class="search"><input id="searchInput" type="search" placeholder="योजना, नौकरी, शिक्षा या विभाग खोजें..." oninput="searchDepartments()"><button class="gold" onclick="searchDepartments()">खोजें</button></div>
- </section>
- <div class="container">
-  <section class="section"><h2 class="section-title">🔴 आज की ताजा जानकारी</h2><div class="card"><p>सरकारी योजनाओं, भर्तियों और घोषणाओं की जानकारी के लिए संबंधित आधिकारिक वेबसाइट देखें। आवेदन से पहले मूल अधिसूचना जाँचें।</p></div></section>
-  <section class="section" id="news"><h2 class="section-title">📰 आज की खबरें</h2><div class="card" id="newsList">समाचार लोड हो रहे हैं...</div><p class="small">समाचार API की उपलब्धता पर निर्भर हैं। मूल स्रोत से पुष्टि करें।</p></section>
-  <section class="section" id="posts"><h2 class="section-title">📢 SARWAM जानकारी पोस्ट</h2><div class="grid" id="postList"><div class="card">प्रकाशित पोस्ट लोड हो रही हैं...</div></div></section>
-  <section class="section" id="schemes"><h2 class="section-title">⭐ प्रमुख सरकारी योजनाएँ</h2><div class="grid" id="featuredSchemes"></div></section>
-  <section class="section" id="departments"><h2 class="section-title">🇮🇳 भारत के 15 प्रमुख विभाग</h2><p class="small">किसी विभाग पर क्लिक करके उसकी जानकारी और आधिकारिक सेवाएँ देखें।</p><div class="grid" id="departmentGrid"></div><p id="noResults" class="hidden">आपकी खोज से संबंधित कोई विभाग नहीं मिला।</p></section>
-  <section class="section" id="community"><h2 class="section-title">👥 समुदाय और उपयोगकर्ता</h2><div class="card"><p>SARWAM पर उपयोगी जानकारी साझा करने से पहले उसके स्रोत की पुष्टि करें। अभी सार्वजनिक पोस्टिंग सुविधा उपलब्ध नहीं है।</p><button onclick="signIn()">Google से लॉगिन करें</button> <button class="secondary" onclick="signOut()">लॉगआउट</button><p id="authStatus" class="small">लॉगिन स्थिति जाँची जा रही है...</p><div id="savedBox"><h3>🔖 सेव की गई पोस्ट</h3><div id="savedList" class="small">कोई सेव पोस्ट नहीं।</div></div></div></section>
- <section class="section">
-  <h2 class="section-title">🧠 आज का क्विज</h2>
-  <div class="card">
-    <p class="small">10 सामान्य ज्ञान के सवाल • हर सही जवाब पर 1 अंक</p>
-    <div id="quizProgress" class="status">क्विज शुरू करने के लिए नीचे बटन दबाएँ।</div>
-    <h3 id="quizQuestion">क्या आप तैयार हैं?</h3>
-    <div id="quizOptions"></div>
-    <p id="quizFeedback" class="small"></p>
-    <button id="quizNextBtn" onclick="nextQuizQuestion()">क्विज शुरू करें</button>
-    <div id="quizResult" class="status hidden"></div>
-    <div id="quizSaveArea" class="hidden">
-      <h3>🏅 अपना स्कोर सेव करें</h3>
-      <p class="small">स्कोर ऑनलाइन सेव करने के लिए पहले Google से लॉगिन करें।</p>
-      <input id="quizName" maxlength="30" placeholder="अपना नाम लिखें">
-      <button id="quizSaveBtn" onclick="saveQuizScore()">स्कोर सेव करें</button>
-      <p id="quizMessage" class="small"></p>
-    </div>
-    <h3>🏆 ऑनलाइन लीडरबोर्ड</h3>
-    <div id="leaderboard">लीडरबोर्ड लोड हो रहा है...</div>
-  </div>
-</section>
-  <section class="section" id="adminPanel"><h2 class="section-title">🔐 एडमिन डैशबोर्ड</h2><div class="card"><p id="adminStatus">एडमिन लॉगिन की जाँच...</p><div id="adminTools" class="hidden"><h3>नई जानकारी पोस्ट करें</h3><input id="postTitle" placeholder="हिंदी शीर्षक"><input id="postTitleEn" placeholder="English title (वैकल्पिक)"><input id="postCategory" placeholder="विभाग / श्रेणी"><textarea id="postSummary" placeholder="हिंदी सारांश"></textarea><textarea id="postContent" placeholder="पूरी जानकारी"></textarea><input id="postSource" type="url" placeholder="आधिकारिक स्रोत लिंक (https://...)"><button onclick="publishPost()">पोस्ट प्रकाशित करें</button><p id="adminMessage" class="small"></p></div></div></section>
-  <section class="section" id="about"><h2 class="section-title">SARWAM के बारे में</h2><div class="card"><p><strong>SARWAM</strong> एक स्वतंत्र डिजिटल सूचना मंच है। इसका उद्देश्य भारत के नागरिकों तक सरकारी योजनाओं, रोजगार, शिक्षा, कृषि, समाचार और ऑनलाइन सेवाओं की जानकारी सरल भाषा में पहुँचाना है।</p><p>यह वेबसाइट किसी सरकारी विभाग या मंत्रालय की आधिकारिक वेबसाइट नहीं है।</p></div></section>
-  <div class="notice"><strong>महत्वपूर्ण सूचना:</strong> SARWAM एक स्वतंत्र सूचना मंच है। यह भारत सरकार की आधिकारिक वेबसाइट नहीं है। योजनाओं, भर्ती और आवेदन की अंतिम जानकारी संबंधित सरकारी वेबसाइट से जाँचें।</div>
- </div>
-</main>
-<main id="departmentPage"><div class="container"><button class="secondary" onclick="goHome()">← वापस होम पेज पर जाएँ</button><div id="departmentDetails"></div></div></main>
-<footer><strong>SARWAM</strong><br>हर जरूरी जानकारी, एक ही जगह।<p class="small" style="color:#d4dfed">स्वतंत्र डिजिटल सूचना मंच — सरकारी वेबसाइट नहीं।</p><span id="year"></span></footer>
+SARWAM
+हर जरूरी जानकारी, एक ही जगह।
+होम
+विभाग
+योजनाएँ
+समाचार
+समुदाय
+हमारे बारे में
+आपकी रोज़मर्रा की डिजिटल दुनिया का साथी
+सरकारी जानकारी, शिक्षा, खबरें और जरूरी सेवाएँ — एक ही जगह।
 
-<!-- Supabase public publishable key goes here. Never put a secret/service_role key in this file. -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = "https://nfnlwrzjwdwsjnulupqk.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Gk5mF0rG49LhuV1H9HqXQg_PSgSUiZw";
-const ADMIN_USER_ID = "fdf131b5-5c4a-456f-bc95-858bec10336c";
-const supabaseReady = SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_") || SUPABASE_PUBLISHABLE_KEY.startsWith("eyJ");
-const sb = (window.supabase && supabaseReady) ? window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY) : null;
+भारत के नागरिकों के लिए स्वतंत्र डिजिटल सूचना मंच
+योजना, नौकरी, शिक्षा या विभाग खोजें...
+खोजें
+🔴 आज की ताजा जानकारी
+सरकारी योजनाओं, भर्तियों और घोषणाओं की जानकारी के लिए संबंधित आधिकारिक वेबसाइट देखें। आवेदन से पहले मूल अधिसूचना जाँचें।
 
-const departments = [
-{id:"agriculture",name:"कृषि एवं किसान कल्याण",emoji:"🌾",description:"किसान, खेती, बीज, फसल और कृषि योजनाएँ।",about:"किसानों के लिए सरकारी सहायता, कृषि तकनीक और खेती की जानकारी।",services:["PM-KISAN","फसल बीमा","कृषि यंत्र और अनुदान","बीज एवं खाद","कृषि बाजार","किसान सलाह"],links:[["कृषि मंत्रालय","https://agriwelfare.gov.in/"],["PM-KISAN","https://pmkisan.gov.in/"],["e-NAM","https://www.enam.gov.in/"]],featuredSchemes:[["PM-KISAN","किसानों के लिए आय सहायता योजना।","https://pmkisan.gov.in/"],["प्रधानमंत्री फसल बीमा योजना","फसल बीमा की जानकारी।","https://pmfby.gov.in/"],["e-NAM","राष्ट्रीय कृषि बाजार।","https://www.enam.gov.in/"]]},
-{id:"education",name:"शिक्षा मंत्रालय",emoji:"🎓",description:"स्कूल, कॉलेज, परीक्षा, छात्रवृत्ति और उच्च शिक्षा।",about:"विद्यार्थियों और शिक्षकों के लिए शिक्षा संबंधी जानकारी।",services:["स्कूल शिक्षा","उच्च शिक्षा","छात्रवृत्ति","परीक्षा और परिणाम","कॉलेज प्रवेश","ऑनलाइन शिक्षा"],links:[["शिक्षा मंत्रालय","https://www.education.gov.in/"],["National Scholarship Portal","https://scholarships.gov.in/"],["UGC","https://www.ugc.gov.in/"]]},
-{id:"health",name:"स्वास्थ्य एवं परिवार कल्याण",emoji:"🏥",description:"स्वास्थ्य सेवाएँ, अस्पताल और जनकल्याण योजनाएँ।",about:"स्वास्थ्य सुविधाओं और सरकारी स्वास्थ्य कार्यक्रमों की जानकारी।",services:["आयुष्मान भारत","राष्ट्रीय स्वास्थ्य मिशन","टीकाकरण","सरकारी अस्पताल","परिवार कल्याण","स्वास्थ्य जागरूकता"],links:[["स्वास्थ्य मंत्रालय","https://mohfw.gov.in/"],["Ayushman Bharat","https://pmjay.gov.in/"],["राष्ट्रीय स्वास्थ्य मिशन","https://nhm.gov.in/"]]},
-{id:"finance",name:"वित्त एवं बैंकिंग",emoji:"🏦",description:"बैंकिंग, वित्तीय सेवाएँ और सरकारी योजनाएँ।",about:"वित्तीय सेवाओं, बैंकिंग और सरकारी आर्थिक योजनाओं की जानकारी।",services:["जन धन योजना","बैंकिंग सेवाएँ","डिजिटल भुगतान","पेंशन योजनाएँ","बचत योजनाएँ","वित्तीय जागरूकता"],links:[["वित्त मंत्रालय","https://finmin.gov.in/"],["भारतीय रिजर्व बैंक","https://www.rbi.org.in/"],["जन धन योजना","https://pmjdy.gov.in/"]]},
-{id:"home",name:"गृह मंत्रालय",emoji:"🏛️",description:"आंतरिक सुरक्षा, नागरिकता और गृह विभाग की सेवाएँ।",about:"गृह मंत्रालय और नागरिक सुरक्षा से जुड़ी सार्वजनिक जानकारी।",services:["नागरिकता संबंधी जानकारी","आपदा प्रबंधन","सीमा सुरक्षा जानकारी","आंतरिक सुरक्षा","सरकारी अधिसूचनाएँ"],links:[["गृह मंत्रालय","https://www.mha.gov.in/"],["राष्ट्रीय आपदा प्रबंधन प्राधिकरण","https://ndma.gov.in/"]]},
-{id:"rural",name:"ग्रामीण विकास",emoji:"🏡",description:"ग्रामीण आवास, रोजगार और गाँवों का विकास।",about:"ग्रामीण परिवारों और गाँवों के विकास की योजनाएँ।",services:["मनरेगा","प्रधानमंत्री आवास ग्रामीण","ग्रामीण सड़कें","स्वयं सहायता समूह","ग्रामीण आजीविका"],links:[["ग्रामीण विकास मंत्रालय","https://rural.gov.in/"],["मनरेगा","https://nrega.nic.in/"],["PMAY-G","https://pmayg.nic.in/"]]},
-{id:"panchayat",name:"पंचायती राज",emoji:"🏘️",description:"ग्राम पंचायत, पंचायत चुनाव और स्थानीय विकास।",about:"पंचायत व्यवस्था और स्थानीय स्वशासन से संबंधित जानकारी।",services:["ग्राम पंचायत सेवाएँ","पंचायत योजनाएँ","ग्राम सभा","पंचायत विकास योजना","स्थानीय निकाय"],links:[["पंचायती राज मंत्रालय","https://panchayat.gov.in/"],["e-GramSwaraj","https://egramswaraj.gov.in/"]]},
-{id:"women",name:"महिला एवं बाल विकास",emoji:"👩‍👧",description:"महिला सशक्तिकरण, पोषण और बाल कल्याण।",about:"महिलाओं और बच्चों के कल्याण से जुड़ी सरकारी योजनाएँ।",services:["आंगनवाड़ी","पोषण अभियान","महिला कल्याण","बाल संरक्षण","बेटी बचाओ बेटी पढ़ाओ"],links:[["महिला एवं बाल विकास मंत्रालय","https://wcd.gov.in/"],["पोषण अभियान","https://poshanabhiyaan.gov.in/"]]},
-{id:"social",name:"सामाजिक न्याय एवं अधिकारिता",emoji:"🤝",description:"सामाजिक सुरक्षा, पेंशन और सहायता योजनाएँ।",about:"वंचित वर्गों, वरिष्ठ नागरिकों और दिव्यांगजनों के लिए जानकारी।",services:["वृद्धावस्था सहायता","दिव्यांगजन योजनाएँ","छात्रवृत्ति","सामाजिक सुरक्षा","राष्ट्रीय सामाजिक सहायता"],links:[["सामाजिक न्याय मंत्रालय","https://socialjustice.gov.in/"],["दिव्यांगजन सशक्तिकरण","https://depwd.gov.in/"],["NSAP","https://nsap.nic.in/"]]},
-{id:"labour",name:"श्रम एवं रोजगार",emoji:"👷",description:"श्रमिक, कर्मचारी और रोजगार संबंधी सेवाएँ।",about:"श्रमिकों के अधिकार, रोजगार और सामाजिक सुरक्षा की जानकारी।",services:["ई-श्रम कार्ड","श्रमिक कल्याण","EPFO","ESIC","रोजगार सेवाएँ","श्रम कानून"],links:[["श्रम एवं रोजगार मंत्रालय","https://labour.gov.in/"],["ई-श्रम","https://eshram.gov.in/"],["EPFO","https://www.epfindia.gov.in/"],["ESIC","https://www.esic.gov.in/"]]},
-{id:"msme",name:"सूक्ष्म, लघु एवं मध्यम उद्यम",emoji:"🏭",description:"छोटे व्यवसाय, उद्योग और उद्यम पंजीयन।",about:"छोटे कारोबार और उद्यमियों के लिए सरकारी सहायता की जानकारी।",services:["उद्यम पंजीकरण","MSME योजनाएँ","व्यवसाय सहायता","ऋण योजनाओं की जानकारी","उद्योग विकास"],links:[["MSME मंत्रालय","https://msme.gov.in/"],["Udyam Registration","https://udyamregistration.gov.in/"],["Startup India","https://www.startupindia.gov.in/"]]},
-{id:"skill",name:"कौशल विकास एवं उद्यमिता",emoji:"🧑‍💻",description:"कौशल प्रशिक्षण, प्रमाणपत्र और रोजगार योग्य शिक्षा।",about:"युवाओं के कौशल और उद्यमिता विकास की जानकारी।",services:["Skill India","PMKVY","प्रशिक्षण केंद्र","कौशल प्रमाणपत्र","उद्यमिता प्रशिक्षण"],links:[["कौशल विकास मंत्रालय","https://www.msde.gov.in/"],["Skill India","https://www.skillindia.gov.in/"]]},
-{id:"transport",name:"सड़क परिवहन एवं राजमार्ग",emoji:"🚗",description:"ड्राइविंग लाइसेंस, वाहन पंजीयन और सड़क सुरक्षा।",about:"वाहन और परिवहन संबंधी नागरिक सेवाओं की जानकारी।",services:["ड्राइविंग लाइसेंस","वाहन पंजीकरण","ई-चालान","वाहन परमिट","सड़क सुरक्षा"],links:[["सड़क परिवहन मंत्रालय","https://morth.nic.in/"],["Parivahan Sewa","https://parivahan.gov.in/"],["ई-चालान","https://echallan.parivahan.gov.in/"]]},
-{id:"meity",name:"इलेक्ट्रॉनिक्स एवं सूचना प्रौद्योगिकी",emoji:"💻",description:"डिजिटल इंडिया, ऑनलाइन सेवाएँ और तकनीक।",about:"डिजिटल सेवाओं और सूचना प्रौद्योगिकी से जुड़ी जानकारी।",services:["Digital India","DigiLocker","UMANG","साइबर जागरूकता","डिजिटल सेवाएँ"],links:[["MeitY","https://www.meity.gov.in/"],["Digital India","https://www.digitalindia.gov.in/"],["DigiLocker","https://www.digilocker.gov.in/"],["UMANG","https://web.umang.gov.in/"]]},
-{id:"food",name:"खाद्य एवं उपभोक्ता मामले",emoji:"🛒",description:"राशन, सार्वजनिक वितरण और उपभोक्ता अधिकार।",about:"खाद्य सुरक्षा, राशन और उपभोक्ता संरक्षण की जानकारी।",services:["राशन कार्ड","सार्वजनिक वितरण प्रणाली","वन नेशन वन राशन कार्ड","उपभोक्ता शिकायत","खाद्य सुरक्षा"],links:[["उपभोक्ता मामले विभाग","https://consumeraffairs.nic.in/"],["खाद्य एवं सार्वजनिक वितरण","https://dfpd.gov.in/"],["राष्ट्रीय उपभोक्ता हेल्पलाइन","https://consumerhelpline.gov.in/"]]}
-];
+📰 आज की खबरें
+समाचार अभी लोड नहीं हो पाए।
 
-function renderDepartments(list=departments){
- const grid=document.getElementById("departmentGrid");grid.innerHTML="";
- document.getElementById("noResults").classList.toggle("hidden",list.length!==0);
- list.forEach(d=>{const el=document.createElement("article");el.className="card department";
- el.innerHTML=`<div class="emoji">${d.emoji}</div><h3>${d.name}</h3><p>${d.description}</p><span class="tag">विभाग देखें →</span>`;
- el.addEventListener("click",()=>openDepartment(d.id));grid.appendChild(el);});
-}
-function renderFeaturedSchemes(){
- const box=document.getElementById("featuredSchemes");box.innerHTML="";
- departments[0].featuredSchemes.forEach(s=>{const el=document.createElement("article");el.className="card";
- const h=document.createElement("h3");h.textContent=s[0];const p=document.createElement("p");p.textContent=s[1];
- const a=document.createElement("a");a.href=s[2];a.target="_blank";a.rel="noopener noreferrer";a.textContent="आधिकारिक वेबसाइट खोलें →";
- el.append(h,p,a);box.appendChild(el);});
-}
-function openDepartment(id){
- const d=departments.find(x=>x.id===id);if(!d)return;
- document.getElementById("homePage").style.display="none";document.getElementById("departmentPage").style.display="block";
- const root=document.getElementById("departmentDetails");root.innerHTML="";
- const head=document.createElement("div");head.className="detail-header";head.innerHTML=`<div class="emoji">${d.emoji}</div><h2></h2><p></p>`;head.querySelector("h2").textContent=d.name;head.querySelector("p").textContent=d.description;root.appendChild(head);
- const about=document.createElement("section");about.className="card detail-section";about.innerHTML="<h3>इस विभाग के बारे में</h3>";const ap=document.createElement("p");ap.textContent=d.about;about.appendChild(ap);root.appendChild(about);
- const services=document.createElement("section");services.className="card detail-section";services.innerHTML="<h3>उपलब्ध जानकारी और सेवाएँ</h3>";const ul=document.createElement("ul");d.services.forEach(s=>{const li=document.createElement("li");li.textContent=s;ul.appendChild(li)});services.appendChild(ul);root.appendChild(services);
- if(d.featuredSchemes){const box=document.createElement("section");box.className="detail-section";box.innerHTML="<h3>⭐ प्रमुख योजनाएँ</h3>";const grid=document.createElement("div");grid.className="grid";d.featuredSchemes.forEach(s=>{const c=document.createElement("div");c.className="card";const h=document.createElement("h3");h.textContent=s[0];const p=document.createElement("p");p.textContent=s[1];const a=document.createElement("a");a.href=s[2];a.target="_blank";a.rel="noopener noreferrer";a.textContent="आधिकारिक वेबसाइट →";c.append(h,p,a);grid.appendChild(c)});box.appendChild(grid);root.appendChild(box)}
- const links=document.createElement("section");links.className="card detail-section";links.innerHTML="<h3>🔗 आधिकारिक वेबसाइट और उपयोगी लिंक</h3>";const list=document.createElement("ul");d.links.forEach(l=>{const li=document.createElement("li");const a=document.createElement("a");a.href=l[1];a.target="_blank";a.rel="noopener noreferrer";a.textContent=l[0];li.appendChild(a);list.appendChild(li)});links.appendChild(list);root.appendChild(links);
- const n=document.createElement("div");n.className="notice";n.textContent="SARWAM एक स्वतंत्र सूचना मंच है, सरकारी वेबसाइट नहीं। आवेदन से पहले संबंधित विभाग की आधिकारिक वेबसाइट पर जानकारी और पात्रता की पुष्टि करें।";root.appendChild(n);
- window.scrollTo({top:0,behavior:"smooth"});
-}
-function goHome(){document.getElementById("departmentPage").style.display="none";document.getElementById("homePage").style.display="block";window.scrollTo({top:0,behavior:"smooth"})}
-function searchDepartments(){const q=document.getElementById("searchInput").value.trim().toLowerCase();const found=departments.filter(d=>[d.name,d.description,d.about,...d.services,...d.links.map(x=>x[0])].join(" ").toLowerCase().includes(q));renderDepartments(q?found:departments)}
-async function loadNews(){
- const box=document.getElementById("newsList");
- try{const r=await fetch("https://sarwam-news-api.dileshwar00143.workers.dev/api/news");if(!r.ok)throw Error("API");const data=await r.json();const items=Array.isArray(data)?data:(data.articles||data.news||[]);box.innerHTML="";
- if(!items.length){box.textContent="अभी कोई समाचार उपलब्ध नहीं है।";return}
- items.slice(0,8).forEach(item=>{const div=document.createElement("div");div.className="news-item";const h=document.createElement("h3");h.textContent=item.title||item.headline||"समाचार";div.appendChild(h);if(item.description||item.summary){const p=document.createElement("p");p.textContent=item.description||item.summary;div.appendChild(p)}const url=item.link||item.url;if(url){try{const u=new URL(url);if(["https:","http:"].includes(u.protocol)){const a=document.createElement("a");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent="पूरी खबर पढ़ें →";div.appendChild(a)}}catch(e){}}box.appendChild(div)});
- }catch(e){box.textContent="समाचार अभी लोड नहीं हो पाए। PIB की वेबसाइट देखें: https://pib.gov.in/"}
-}
-function savedIds(){try{return JSON.parse(localStorage.getItem("sarwam_saved_posts")||"[]")}catch(e){return []}}
-function toggleSave(id){const ids=savedIds();const next=ids.includes(id)?ids.filter(x=>x!==id):[...ids,id];localStorage.setItem("sarwam_saved_posts",JSON.stringify(next));loadPosts()}
-async function loadPosts(){
- const box=document.getElementById("postList"),saved=document.getElementById("savedList");
- if(!sb){box.innerHTML='<div class="card">Supabase कनेक्शन सेट होने के बाद प्रकाशित पोस्ट दिखेंगी।</div>';saved.textContent="Supabase सेटअप बाकी है।";return}
- const {data,error}=await sb.from("posts").select("id,title_hi,title_en,summary_hi,summary_en,content_hi,category,source_url,published_at").eq("status","published").order("published_at",{ascending:false}).limit(30);
- if(error){box.textContent="पोस्ट लोड नहीं हो पाईं: "+error.message;return}
- box.innerHTML="";const ids=savedIds();const savedPosts=[];
- if(!data.length){box.innerHTML='<div class="card">अभी कोई प्रकाशित पोस्ट उपलब्ध नहीं है।</div>'}
- data.forEach(p=>{const c=document.createElement("article");c.className="card";const h=document.createElement("h3");h.textContent=p.title_hi||p.title_en||"जानकारी";const cat=document.createElement("p");cat.className="small";cat.textContent=p.category||"सामान्य";const summary=document.createElement("p");summary.textContent=p.summary_hi||p.summary_en||p.content_hi||"";const save=document.createElement("button");save.className="secondary";save.textContent=ids.includes(p.id)?"★ सेव हटाएँ":"☆ सेव करें";save.onclick=()=>toggleSave(p.id);c.append(h,cat,summary,save);if(p.source_url){const a=document.createElement("a");a.href=p.source_url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="मूल स्रोत →";c.appendChild(a)}box.appendChild(c);if(ids.includes(p.id))savedPosts.push(p)});
- saved.innerHTML="";if(!savedPosts.length)saved.textContent="कोई सेव पोस्ट नहीं।";savedPosts.forEach(p=>{const d=document.createElement("p");d.textContent=p.title_hi||p.title_en;saved.appendChild(d)});
-}
-async function signIn(){
- if(!sb){alert("पहले Supabase Publishable Key सेट करें।");return}
- const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href.split("#")[0]}});if(error)alert("लॉगिन त्रुटि: "+error.message)
-}
-async function signOut(){if(!sb)return;const {error}=await sb.auth.signOut();if(error)alert(error.message);refreshAuth()}
-async function refreshAuth(){
- const auth=document.getElementById("authStatus"),admin=document.getElementById("adminStatus"),tools=document.getElementById("adminTools");
- if(!sb){auth.textContent="Supabase Publishable Key सेट करना बाकी है।";admin.textContent="Supabase सेटअप के बाद एडमिन लॉगिन उपलब्ध होगा।";tools.classList.add("hidden");return}
- const {data:{session}}=await sb.auth.getSession();
- if(!session){auth.textContent="अभी लॉगिन नहीं है।";admin.textContent="एडमिन उपयोग के लिए Google से लॉगिन करें।";tools.classList.add("hidden");return}
- auth.textContent="लॉगिन: "+(session.user.email||"उपयोगकर्ता");
- if(session.user.id===ADMIN_USER_ID){admin.textContent="एडमिन सत्यापित। RLS नीति भी अनुमति जाँचेगी।";tools.classList.remove("hidden")}
- else{admin.textContent="लॉगिन है, लेकिन इस खाते को एडमिन अनुमति नहीं है।";tools.classList.add("hidden")}
-}
-async function publishPost(){
- if(!sb)return;const {data:{user}}=await sb.auth.getUser();const msg=document.getElementById("adminMessage");
- if(!user||user.id!==ADMIN_USER_ID){msg.textContent="अनुमति नहीं है।";return}
- const title=document.getElementById("postTitle").value.trim(),category=document.getElementById("postCategory").value.trim(),summary=document.getElementById("postSummary").value.trim(),content=document.getElementById("postContent").value.trim(),source=document.getElementById("postSource").value.trim(),titleEn=document.getElementById("postTitleEn").value.trim();
- if(!title||!category||!content){msg.textContent="हिंदी शीर्षक, श्रेणी और पूरी जानकारी भरें।";return}
- if(source&&!/^https?:\/\//i.test(source)){msg.textContent="स्रोत लिंक https:// से शुरू होना चाहिए।";return}
- const {error}=await sb.from("posts").insert({title_hi:title,title_en:titleEn||null,summary_hi:summary||null,content_hi:content,category,source_url:source||null,status:"published",published_at:new Date().toISOString(),verification_status:"pending"});
- if(error){msg.textContent="पोस्ट सेव नहीं हुई: "+error.message;return}
- msg.textContent="पोस्ट प्रकाशित हो गई।";["postTitle","postTitleEn","postCategory","postSummary","postContent","postSource"].forEach(id=>document.getElementById(id).value="");loadPosts();
-}
+PIB की आधिकारिक वेबसाइट खोलें →
+समाचार API की उपलब्धता पर निर्भर हैं। मूल स्रोत से पुष्टि करें।
 
-const quizQuestions = [
- {q:"भारत की राजधानी क्या है?",o:["मुंबई","नई दिल्ली","कोलकाता","चेन्नई"],a:1},
- {q:"भारत का राष्ट्रीय पशु कौन है?",o:["शेर","हाथी","बाघ","घोड़ा"],a:2},
- {q:"भारतीय संविधान कब लागू हुआ?",o:["15 अगस्त 1947","26 जनवरी 1950","2 अक्टूबर 1950","26 नवंबर 1949"],a:1},
- {q:"सौरमंडल का सबसे बड़ा ग्रह कौन है?",o:["पृथ्वी","मंगल","बृहस्पति","शुक्र"],a:2},
- {q:"भारत में कुल कितने राज्य हैं?",o:["28","29","30","27"],a:0},
- {q:"कंप्यूटर का मस्तिष्क किसे कहा जाता है?",o:["माउस","CPU","की-बोर्ड","मॉनिटर"],a:1},
- {q:"भारत का राष्ट्रीय फूल कौन सा है?",o:["गुलाब","कमल","गेंदा","चमेली"],a:1},
- {q:"छत्तीसगढ़ राज्य की स्थापना कब हुई?",o:["1 नवंबर 2000","15 अगस्त 2000","1 जनवरी 2001","26 जनवरी 2000"],a:0},
- {q:"पानी का रासायनिक सूत्र क्या है?",o:["CO2","O2","H2O","NaCl"],a:2},
- {q:"भारत का राष्ट्रीय गान किसने लिखा?",o:["महात्मा गांधी","रवीन्द्रनाथ टैगोर","प्रेमचंद","बंकिमचंद्र चट्टोपाध्याय"],a:1}
-];
+📢 SARWAM जानकारी पोस्ट
+UMANG App क्या है? एक ही जगह अनेक सरकारी सेवाएँ
+ऑनलाइन सेवाएँ
 
-let quizIndex = 0;
-let quizScore = 0;
-let quizStarted = false;
-let quizFinished = false;
-let quizSelected = null;
-let quizSaved = false;
+UMANG (Unified Mobile Application for New-age Governance) भारत सरकार के इलेक्ट्रॉनिक्स और सूचना प्रौद्योगिकी मंत्रालय (MeitY) तथा National e-Governance Division (NeGD) की पहल है।
 
-function startQuiz(){
-  quizIndex = 0;
-  quizScore = 0;
-  quizStarted = true;
-  quizFinished = false;
-  quizSelected = null;
-  quizSaved = false;
+इस प्लेटफॉर्म के माध्यम से नागरिक केंद्र और राज्य सरकारों की
 
-  document.getElementById("quizSaveBtn").disabled = false;
-  document.getElementById("quizResult").classList.add("hidden");
-  document.getElementById("quizSaveArea").classList.add("hidden");
-  document.getElementById("quizFeedback").textContent = "";
-  document.getElementById("quizMessage").textContent = "";
-  document.getElementById("quizName").value = "";
+UMANG (Unified Mobile Application for New-age Governance) भारत सरकार के इलेक्ट्रॉनिक्स और सूचना प्रौद्योगिकी मंत्रालय (MeitY) तथा National e-Governance Division (NeGD) की पहल है।
 
-  showQuizQuestion();
-}
+इस प्लेटफॉर्म के माध्यम से नागरिक केंद्र और राज्य सरकारों की कई डिजिटल सेवाओं तक एक ही जगह पहुँच सकते हैं।
 
-function showQuizQuestion(){
- const q=quizQuestions[quizIndex];
+UMANG की मुख्य सुविधाएँ:
 
- document.getElementById("quizProgress").textContent=
- `सवाल ${quizIndex+1} / 10 | स्कोर: ${quizScore}`;
+- विभिन्न सरकारी विभागों की ऑनलाइन सेवाएँ।
+- कुछ सरकारी योजनाओं और सुविधाओं की जानकारी।
+- उपलब्ध सेवाओं के आवेदन और स्टेटस की जाँच।
+- DigiLocker से जुड़े दस्तावेज़ों तक पहुँच।
+- मोबाइल ऐप और वेबसाइट के माध्यम से उपयोग।
 
- document.getElementById("quizQuestion").textContent=q.q;
+कैसे उपयोग करें?
 
- const box=document.getElementById("quizOptions");
- box.innerHTML="";
+1. आधिकारिक UMANG वेबसाइट खोलें।
+2. Login/Register विकल्प चुनें।
+3. आवश्यक पंजीकरण और सत्यापन पूरा करें।
+4. अपनी जरूरत की सरकारी सेवा खोजें।
 
- q.o.forEach((option,index)=>{
-  const button=document.createElement("button");
-  button.type="button";
-  button.className="secondary";
-  button.style.display="block";
-  button.style.width="100%";
-  button.style.textAlign="left";
-  button.style.margin="7px 0";
-  button.textContent=`${String.fromCharCode(65+index)}. ${option}`;
-  button.onclick=()=>selectQuizOption(index);
-  box.appendChild(button);
- });
+ध्यान दें: सभी सेवाएँ हर राज्य या व्यक्ति के लिए उपलब्ध नहीं हो सकतीं। सेवा की पात्रता और आवश्यक दस्तावेज़ संबंधित विभाग के नियमों पर निर्भर करते हैं। अपना OTP और MPIN किसी के साथ साझा न करें।
 
- document.getElementById("quizNextBtn").textContent="अगला सवाल";
- document.getElementById("quizNextBtn").disabled=true;
-}
+☆ सेव करेंमूल स्रोत →
+PM SVANidhi योजना क्या है? स्ट्रीट वेंडर्स के लिए सरकारी सहायता
+सरकारी योजनाएँ
 
-function selectQuizOption(index){
- if(quizSelected!==null || quizFinished)return;
+PM SVANidhi (प्रधानमंत्री स्ट्रीट वेंडर्स आत्मनिर्भर निधि) भारत सरकार की योजना है। इसका उद्देश्य पात्र रेहड़ी-पटरी और सड़क किनारे सामान या सेवाएँ बेचने वाले विक्रेताओं को कारोबार के लिए कार्यशील पूँजी ऋण उपलब्ध कराना है।
 
- quizSelected=index;
- const q=quizQuestions[quizIndex];
- const buttons=document.getElementById("quizOptions").querySelectorAll("button");
+योजना की मुख्य बात
 
- buttons.forEach((button,i)=>{
-  button.disabled=true;
-  if(i===q.a){
-   button.style.background="#d9f5e3";
-   button.style.color="#14532d";
-  }else if(i===index){
-   button.style.background="#fee2e2";
-   button.style.color="#991b1b";
-  }
- });
+PM SVANidhi (प्रधानमंत्री स्ट्रीट वेंडर्स आत्मनिर्भर निधि) भारत सरकार की योजना है। इसका उद्देश्य पात्र रेहड़ी-पटरी और सड़क किनारे सामान या सेवाएँ बेचने वाले विक्रेताओं को कारोबार के लिए कार्यशील पूँजी ऋण उपलब्ध कराना है।
 
- const feedback=document.getElementById("quizFeedback");
+योजना की मुख्य बातें:
 
- if(index===q.a){
-  quizScore++;
-  feedback.textContent="सही जवाब! आपको 1 अंक मिला।";
- }else{
-  feedback.textContent="गलत जवाब। सही उत्तर: "+q.o[q.a];
- }
+- पहली ऋण किस्त: अधिकतम ₹15,000
+- दूसरी ऋण किस्त: अधिकतम ₹25,000
+- तीसरी ऋण किस्त: अधिकतम ₹50,000
+- समय पर भुगतान करने पर 7% वार्षिक ब्याज सब्सिडी का प्रावधान।
+- पात्र लाभार्थियों के लिए UPI से जुड़ा RuPay क्रेडिट कार्ड भी उपलब्ध है।
 
- document.getElementById("quizProgress").textContent=
- `सवाल ${quizIndex+1} / 10 | स्कोर: ${quizScore}`;
+आवेदन कैसे करें?
+पात्र विक्रेता आधिकारिक पोर्टल या संबंधित शहरी स्थानीय निकाय (ULB) की सहायता से आवेदन कर सकते हैं।
 
- document.getElementById("quizNextBtn").disabled=false;
- document.getElementById("quizNextBtn").textContent=
- quizIndex===9?"परिणाम देखें":"अगला सवाल";
-}
+ध्यान दें: ऋण की मंजूरी पात्रता, दस्तावेज़ों और ऋणदाता संस्था की जाँच पर निर्भर करती है। आवेदन से पहले नवीनतम सरकारी दिशा-निर्देश देखें।
 
-function nextQuizQuestion(){
- if(!quizStarted || quizFinished){
-  startQuiz();
-  return;
- }
+☆ सेव करेंमूल स्रोत →
+DigiLocker क्या है? डिजिटल दस्तावेज़ घर बैठे प्राप्त करें
+ऑनलाइन सेवाएँ
 
- if(quizSelected===null){
-  document.getElementById("quizFeedback").textContent=
-  "आगे बढ़ने से पहले एक विकल्प चुनें।";
-  return;
- }
+DigiLocker भारत सरकार के इलेक्ट्रॉनिक्स और सूचना प्रौद्योगिकी मंत्रालय (MeitY) की डिजिटल इंडिया पहल के अंतर्गत एक डिजिटल दस्तावेज़ सेवा है।
 
- if(quizIndex<9){
-  quizIndex++;
-  quizSelected=null;
-  showQuizQuestion();
-  document.getElementById("quizFeedback").textContent="";
- }else{
-  finishQuiz();
- }
-}
+इसकी मदद से नागरिक अपने जारी किए गए डिजिटल दस्तावेज़ और प्रमाणपत्र ऑनलाइन प्राप्त, सुरक्षित रूप से 
 
-function finishQuiz(){
- quizFinished=true;
+DigiLocker भारत सरकार के इलेक्ट्रॉनिक्स और सूचना प्रौद्योगिकी मंत्रालय (MeitY) की डिजिटल इंडिया पहल के अंतर्गत एक डिजिटल दस्तावेज़ सेवा है।
 
- document.getElementById("quizQuestion").textContent="क्विज पूरा हुआ!";
- document.getElementById("quizOptions").innerHTML="";
- document.getElementById("quizProgress").textContent=
- "आपने सभी 10 सवाल पूरे कर लिए।";
+इसकी मदद से नागरिक अपने जारी किए गए डिजिटल दस्तावेज़ और प्रमाणपत्र ऑनलाइन प्राप्त, सुरक्षित रूप से साझा और सत्यापित कर सकते हैं।
 
- const result=document.getElementById("quizResult");
- result.textContent=`आपका अंतिम स्कोर: ${quizScore}/10`;
- result.classList.remove("hidden");
+DigiLocker की मुख्य सुविधाएँ:
 
- document.getElementById("quizNextBtn").textContent="दोबारा क्विज खेलें";
- document.getElementById("quizNextBtn").disabled=false;
- document.getElementById("quizSaveArea").classList.remove("hidden");
-}
+- डिजिटल दस्तावेज़ प्राप्त करना।
+- जारी किए गए प्रमाणपत्र देखना।
+- दस्तावेज़ सुरक्षित तरीके से साझा करना।
+- दस्तावेज़ों का ऑनलाइन सत्यापन करना।
 
-async function saveQuizScore(){
- const message=document.getElementById("quizMessage");
- const button=document.getElementById("quizSaveBtn");
- const name=document.getElementById("quizName").value.trim();
+कैसे उपयोग करें?
 
- if(!sb){
-  message.textContent="Supabase कनेक्शन उपलब्ध नहीं है।";
-  return;
- }
+1. आधिकारिक वेबसाइट खोलें।
+2. Register या Sign In विकल्प चुनें।
+3. आवश्यक सत्यापन पूरा करें।
+4. उपलब्ध दस्तावेज़ देखें।
 
- if(!quizFinished){
-  message.textContent="पहले क्विज पूरा करें।";
-  return;
- }
+ध्यान दें: अपना OTP या PIN किसी के साथ साझा न करें। उपलब्ध दस्तावेज़ संबंधित विभाग और जारीकर्ता पर निर्भर करते हैं।
 
- if(quizSaved){
-  message.textContent="यह स्कोर पहले ही सेव हो चुका है।";
-  return;
- }
+यह जानकारी नागरिकों की सुविधा के लिए है।
 
- if(!name || name.length>30){
-  message.textContent="1 से 30 अक्षरों के बीच अपना नाम लिखें।";
-  return;
- }
+☆ सेव करेंमूल स्रोत →
+PM-किसान: अपनी किस्त और लाभार्थी स्थिति कैसे देखें
+सरकारी योजनाएँ
 
- button.disabled=true;
- message.textContent="स्कोर सेव हो रहा है...";
+PM-किसान योजना के पात्र किसान आधिकारिक पोर्टल पर Farmers Corner में “Know Your Status” विकल्प से अपनी लाभार्थी और भुगतान स्थिति देख सकते हैं। e-KYC पंजीकृत किसानों के लिए अनिवार्य है। किसी अनजान व्यक्ति को OTP या बैंक विवरण न दें। भुगतान या
 
- try{
-  const {data:{user},error:userError}=await sb.auth.getUser();
+PM-किसान योजना के पात्र किसान आधिकारिक पोर्टल पर Farmers Corner में “Know Your Status” विकल्प से अपनी लाभार्थी और भुगतान स्थिति देख सकते हैं। e-KYC पंजीकृत किसानों के लिए अनिवार्य है। किसी अनजान व्यक्ति को OTP या बैंक विवरण न दें। भुगतान या पात्रता की अंतिम पुष्टि केवल सरकारी पोर्टल से करें।
 
-  if(userError || !user){
-   message.textContent="स्कोर सेव करने के लिए पहले Google से लॉगिन करें।";
-   button.disabled=false;
-   return;
-  }
+☆ सेव करेंमूल स्रोत →
+CGPSC भर्ती: विज्ञापन, पात्रता, आवेदन और परीक्षा की पूरी जानकारी
+सरकारी नौकरी
 
-  const {error}=await sb.from("quiz_scores").insert({
-   player_name:name,
-   score:quizScore,
-   quiz_date:new Date().toISOString().slice(0,10),
-   user_id:user.id
-  });
+छत्तीसगढ़ लोक सेवा आयोग (CGPSC) राज्य की विभिन्न सरकारी सेवाओं में भर्ती के लिए विज्ञापन और परीक्षा संबंधी सूचनाएँ जारी करता है।
 
-  if(error){
-   message.textContent="स्कोर सेव नहीं हुआ: "+error.message;
-   button.disabled=false;
-   return;
-  }
+उम्मीदवार आयोग की आधिकारिक वेबसाइट पर निम्न जानकारी देख सकते हैं:
 
-  quizSaved=true;
-  message.textContent="आपका स्कोर सफलतापूर्वक सेव हो गया!";
-  loadLeaderboard();
+1. नई भर्ती का विज्ञापन और रिक्त पद।
+2. शैक
 
- }catch(error){
-  message.textContent="त्रुटि: "+error.message;
-  button.disabled=false;
- }
-}
+छत्तीसगढ़ लोक सेवा आयोग (CGPSC) राज्य की विभिन्न सरकारी सेवाओं में भर्ती के लिए विज्ञापन और परीक्षा संबंधी सूचनाएँ जारी करता है।
 
-async function loadLeaderboard(){
- const box=document.getElementById("leaderboard");
+उम्मीदवार आयोग की आधिकारिक वेबसाइट पर निम्न जानकारी देख सकते हैं:
 
- if(!sb){
-  box.textContent="Supabase कनेक्शन उपलब्ध नहीं है।";
-  return;
- }
+1. नई भर्ती का विज्ञापन और रिक्त पद।
+2. शैक्षणिक योग्यता और आयु सीमा।
+3. ऑनलाइन आवेदन की प्रक्रिया और शुल्क।
+4. आवेदन की अंतिम तारीख और जरूरी दस्तावेज।
+5. परीक्षा कार्यक्रम, प्रवेश पत्र और परिणाम।
+6. चयन प्रक्रिया और मेरिट सूची।
 
- const {data,error}=await sb
-  .from("quiz_scores")
-  .select("player_name,score,quiz_date,created_at")
-  .order("score",{ascending:false})
-  .order("created_at",{ascending:true})
-  .limit(10);
+आवेदन करने से पहले संबंधित भर्ती का पूरा आधिकारिक विज्ञापन ध्यान से पढ़ें। योग्यता, आयु सीमा, शुल्क और तारीखें हर भर्ती में अलग हो सकती हैं।
 
- if(error){
-  box.textContent="लीडरबोर्ड त्रुटि: "+error.message;
-  return;
- }
+किसी अनधिकृत वेबसाइट या एजेंट पर भरोसा न करें। आवेदन और भर्ती की जानकारी केवल आयोग की आधिकारिक वेबसाइट से सत्यापित करें।
 
- box.innerHTML="";
+आधिकारिक वेबसाइट: https://psc.cg.gov.in/
 
- if(!data || data.length===0){
-  box.textContent="अभी कोई स्कोर उपलब्ध नहीं है।";
-  return;
- }
+☆ सेव करेंमूल स्रोत →
+छत्तीसगढ़ रोजगार पोर्टल: पंजीयन, नवीनीकरण और नौकरी की जानकारी
+सरकारी नौकरी
 
- data.forEach((item,index)=>{
-  const p=document.createElement("p");
-  p.textContent=`${index+1}. ${item.player_name} — ${item.score}/10`;
-  box.appendChild(p);
- });
-}
-document.getElementById("year").textContent=new Date().getFullYear();
-renderDepartments();renderFeaturedSchemes();loadNews();loadPosts();loadLeaderboard();refreshAuth();
-if(sb){sb.auth.onAuthStateChange(()=>{refreshAuth();loadPosts()})}
-</script>
-</body>
-</html>
+छत्तीसगढ़ रोजगार विभाग के e-Rojgar पोर्टल पर Job Seeker पंजीयन, लॉगिन और नवीनीकरण की सुविधाएँ उपलब्ध हैं।
+
+पोर्टल खोलकर Registration या Job Seeker विकल्प चुनें और दिए गए निर्देशों के अनुसार जानकारी भरें। पंजीयन के बाद अपना लॉगिन विवरण सुरक्
+
+छत्तीसगढ़ रोजगार विभाग के e-Rojgar पोर्टल पर Job Seeker पंजीयन, लॉगिन और नवीनीकरण की सुविधाएँ उपलब्ध हैं।
+
+पोर्टल खोलकर Registration या Job Seeker विकल्प चुनें और दिए गए निर्देशों के अनुसार जानकारी भरें। पंजीयन के बाद अपना लॉगिन विवरण सुरक्षित रखें और प्रोफाइल में जरूरी बदलाव समय पर करें।
+
+पोर्टल पर उपलब्ध रोजगार अवसर, रोजगार मेला और करियर मार्गदर्शन की सूचनाएँ नियमित देखें। नौकरी खोजते समय पद, योग्यता, वेतन, स्थान, नियोक्ता और आवेदन की अंतिम तारीख की जाँच करें।
+
+किसी नौकरी के लिए आवेदन करने से पहले उसकी शर्तें ध्यान से पढ़ें। किसी अनजान व्यक्ति को OTP या पासवर्ड न दें।
+
+ध्यान दें: रोजगार पोर्टल पर पंजीयन होना किसी नौकरी की गारंटी नहीं है।
+
+आधिकारिक वेबसाइट: https://www.erojgar.cg.gov.in/
+
+☆ सेव करेंमूल स्रोत →
+CG व्यापम: परीक्षा, आवेदन, एडमिट कार्ड और रिजल्ट की पूरी जानकारी
+सरकारी नौकरी
+
+छत्तीसगढ़ व्यावसायिक परीक्षा मंडल (CG Vyapam) विभिन्न सरकारी भर्ती, प्रवेश और पात्रता परीक्षाओं से संबंधित सूचनाएँ प्रकाशित करता है।
+
+उम्मीदवार आधिकारिक वेबसाइट पर जाकर निम्न जानकारी देख सकते हैं:
+
+1. नई परीक्षा विज्ञप्ति और परीक्षा कार्यक्
+
+छत्तीसगढ़ व्यावसायिक परीक्षा मंडल (CG Vyapam) विभिन्न सरकारी भर्ती, प्रवेश और पात्रता परीक्षाओं से संबंधित सूचनाएँ प्रकाशित करता है।
+
+उम्मीदवार आधिकारिक वेबसाइट पर जाकर निम्न जानकारी देख सकते हैं:
+
+1. नई परीक्षा विज्ञप्ति और परीक्षा कार्यक्रम।
+2. ऑनलाइन आवेदन और आवेदन की अंतिम तिथि।
+3. प्रवेश पत्र डाउनलोड करने की सूचना।
+4. परीक्षा की उत्तर कुंजी और दावा-आपत्ति प्रक्रिया।
+5. परीक्षा परिणाम और मेरिट सूची।
+
+महत्वपूर्ण सावधानी: परीक्षा का नाम और वर्ष देखकर सही विज्ञापन खोलें। आवेदन करने से पहले योग्यता, आयु सीमा, शुल्क और अंतिम तिथि पढ़ें। केवल आधिकारिक वेबसाइट से सूचना की पुष्टि करें। किसी अनधिकृत वेबसाइट या एजेंट पर भरोसा न करें।
+
+आधिकारिक वेबसाइट: https://vyapamcg.cgstate.gov.in/
+
+☆ सेव करेंमूल स्रोत →
+आयुष्मान भारत PM-JAY: पात्रता, कार्ड और अस्पताल की जानकारी
+सरकारी योजनाएँ
+
+आयुष्मान भारत–प्रधानमंत्री जन आरोग्य योजना (PM-JAY) की पात्रता हर व्यक्ति के लिए समान नहीं होती। अपनी पात्रता जाँचने के लिए राष्ट्रीय स्वास्थ्य प्राधिकरण (NHA) के आधिकारिक Beneficiary Portal का उपयोग करें।
+
+पात्रता और कार्ड संबंधी जानकारी: 
+
+आयुष्मान भारत–प्रधानमंत्री जन आरोग्य योजना (PM-JAY) की पात्रता हर व्यक्ति के लिए समान नहीं होती। अपनी पात्रता जाँचने के लिए राष्ट्रीय स्वास्थ्य प्राधिकरण (NHA) के आधिकारिक Beneficiary Portal का उपयोग करें।
+
+पात्रता और कार्ड संबंधी जानकारी: https://beneficiary.nha.gov.in/
+
+योजना, कार्ड या अस्पताल से जुड़ी सहायता के लिए NHA की आधिकारिक वेबसाइट https://nha.gov.in/PM-JAY देखें या हेल्पलाइन 14555 पर संपर्क करें।
+
+अस्पताल में उपचार कराने से पहले पुष्टि करें कि अस्पताल योजना के अंतर्गत सूचीबद्ध है और संबंधित उपचार पैकेज उपलब्ध है। जरूरत पड़ने पर नजदीकी अधिकृत सहायता केंद्र से जानकारी लें।
+
+किसी एजेंट को पात्रता दिलाने या कार्ड बनवाने के नाम पर अनधिकृत भुगतान न करें। अपना OTP और निजी जानकारी सुरक्षित रखें।
+
+☆ सेव करेंमूल स्रोत →
+Stand-Up India योजना: SC/ST और महिला उद्यमियों के लिए ऋण की जानकारी
+सरकारी योजनाएँ
+
+योजना की नई अवधि, पात्र उद्यमियों, परियोजना और बैंक ऋण की शर्तें आधिकारिक सूचना से समझें।
+
+भारत सरकार की 11 नवंबर 2026 की प्रेस सूचना के अनुसार Stand-Up India योजना को 31 मार्च 2031 तक जारी रखने की मंजूरी दी गई है। योजना का उद्देश्य SC, ST और महिला उद्यमियों को नया (Greenfield) उद्यम शुरू करने के लिए बैंक ऋण उपलब्ध कराने में सहायता करना है। आधिकारिक सूचना में ₹10 लाख से अधिक और ₹1 करोड़ तक के ऋण तथा विनिर्माण, सेवा, व्यापार और कृषि-संबद्ध गतिविधियों का उल्लेख है। यह अनुदान या निश्चित रूप से मिलने वाला पैसा नहीं है; ऋण की स्वीकृति बैंक की जाँच, परियोजना और लागू शर्तों पर निर्भर करती है। आवेदन से पहले नवीनतम सरकारी दिशा-निर्देश और बैंक की शर्तें पढ़ें। PIB की आधिकारिक सूचना: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2334978&lang=1&reg=3 । पुराने पोर्टलों पर पुरानी अवधि या शर्तें दिखाई दे सकती हैं, इसलिए नवीनतम सरकारी आदेश और बैंक से पुष्टि करें।
+
+☆ सेव करेंमूल स्रोत →
+PM-किसान योजना: पंजीकरण, स्थिति और आधिकारिक सहायता
+सरकारी योजनाएँ
+
+PM-किसान पोर्टल पर पंजीकरण, लाभार्थी स्थिति और आधिकारिक सहायता के विकल्प पहचानें।
+
+PM-किसान योजना से जुड़ी जानकारी के लिए केवल आधिकारिक पोर्टल https://pmkisan.gov.in/ खोलें। पोर्टल के Farmers Corner में New Farmer Registration, Know Your Status, Beneficiary List और Helpdesk जैसे विकल्प उपलब्ध हो सकते हैं। अपनी स्थिति देखने के लिए पोर्टल पर दिए वर्तमान निर्देशों का पालन करें। किसान का नाम लाभार्थी सूची में न दिखे या विवरण में गलती हो तो पोर्टल के Helpdesk/संबंधित सरकारी कृषि कार्यालय से संपर्क करें। पात्रता और लाभ की मंजूरी संबंधित सरकारी सत्यापन पर निर्भर करती है। किसी अनजान व्यक्ति को OTP, बैंक PIN या पासवर्ड न दें और सहायता के नाम पर निजी खाते में पैसे न भेजें। पोर्टल पर उपलब्ध नवीनतम दिशा-निर्देश ही मानें।
+
+☆ सेव करेंमूल स्रोत →
+छत्तीसगढ़ राशन कार्ड: आवेदन, सुधार और दुकान की जानकारी कहाँ देखें
+सरकारी योजनाएँ
+
+राशन कार्ड और सार्वजनिक वितरण प्रणाली से जुड़ी सेवाओं के लिए छत्तीसगढ़ खाद्य विभाग का आधिकारिक पोर्टल देखें।
+
+छत्तीसगढ़ में राशन कार्ड, उचित मूल्य दुकान और सार्वजनिक वितरण प्रणाली से जुड़ी जानकारी के लिए खाद्य, नागरिक आपूर्ति एवं उपभोक्ता संरक्षण विभाग की आधिकारिक वेबसाइट https://khadya.cg.nic.in/ देखें। आवेदन, सदस्य जोड़ने या विवरण सुधारने की प्रक्रिया जिले और सेवा के अनुसार अलग हो सकती है। पोर्टल पर उपलब्ध नवीनतम निर्देश पढ़ें या अपने क्षेत्र के खाद्य विभाग कार्यालय/उचित मूल्य दुकान से पुष्टि करें। आवेदन के लिए आवश्यक दस्तावेज, पात्रता और प्रक्रिया पहले जाँचें। राशन कार्ड नंबर, आधार विवरण या OTP किसी अनजान व्यक्ति को न दें। किसी भी शुल्क का भुगतान केवल अधिकृत माध्यम से करें और रसीद सुरक्षित रखें।
+
+☆ सेव करेंमूल स्रोत →
+सरकारी नौकरी का फॉर्म भरने से पहले ये 10 बातें जाँचें
+सरकारी नौकरी
+
+गलत आवेदन से बचने के लिए योग्यता, श्रेणी, दस्तावेज, फोटो, शुल्क और अंतिम तारीख की जाँच करें।
+
+सरकारी नौकरी का ऑनलाइन फॉर्म भरने से पहले यह जाँच सूची अपनाएँ: (1) भर्ती का आधिकारिक विज्ञापन पढ़ें, (2) पद और विभाग सही चुनें, (3) शैक्षणिक योग्यता पूरी होने की पुष्टि करें, (4) आयु सीमा और छूट जाँचें, (5) श्रेणी और आरक्षण संबंधी नियम पढ़ें, (6) प्रमाणपत्र वैध और सही प्रारूप में रखें, (7) फोटो और हस्ताक्षर निर्धारित आकार में रखें, (8) नाम, जन्मतिथि और अन्य विवरण दस्तावेजों से मिलाएँ, (9) शुल्क और भुगतान की अंतिम स्थिति जाँचें, (10) अंतिम तारीख से पहले फॉर्म जमा करके रसीद डाउनलोड करें। आवेदन में गलती सुधारने की सुविधा हर भर्ती में अलग होती है; विज्ञापन के निर्देश पढ़ें। OTP, पासवर्ड या भुगतान PIN किसी से साझा न करें।
+
+☆ सेव करेंमूल स्रोत →
+छत्तीसगढ़ बोर्ड परीक्षा परिणाम कहाँ देखें
+शिक्षा और रिजल्ट
+
+छत्तीसगढ़ माध्यमिक शिक्षा मंडल की परीक्षा और परिणाम संबंधी सूचना बोर्ड की आधिकारिक वेबसाइट पर देखें। परिणाम जारी होने पर रोल नंबर और निर्देशों के अनुसार अपना परिणाम जाँचें। ऑनलाइन अंकसूची की जानकारी को मूल दस्तावेज के विकल्प के रूप में मानन
+
+छत्तीसगढ़ माध्यमिक शिक्षा मंडल की परीक्षा और परिणाम संबंधी सूचना बोर्ड की आधिकारिक वेबसाइट पर देखें। परिणाम जारी होने पर रोल नंबर और निर्देशों के अनुसार अपना परिणाम जाँचें। ऑनलाइन अंकसूची की जानकारी को मूल दस्तावेज के विकल्प के रूप में मानने से पहले बोर्ड के निर्देश पढ़ें।
+
+☆ सेव करेंमूल स्रोत →
+छत्तीसगढ़ कृषि विभाग की किसान सेवाएँ और योजनाएँ
+कृषि और किसान
+
+छत्तीसगढ़ कृषि विभाग के पोर्टल पर कृषि योजनाओं, विभागीय सूचनाओं और किसान सेवाओं से जुड़ी जानकारी मिल सकती है। योजना की पात्रता, आवेदन अवधि और अनुदान की शर्तें नवीनतम विभागीय आदेश से जाँचें। किसी भी सब्सिडी को निश्चित मानकर खर्च करने से पहले
+
+छत्तीसगढ़ कृषि विभाग के पोर्टल पर कृषि योजनाओं, विभागीय सूचनाओं और किसान सेवाओं से जुड़ी जानकारी मिल सकती है। योजना की पात्रता, आवेदन अवधि और अनुदान की शर्तें नवीनतम विभागीय आदेश से जाँचें। किसी भी सब्सिडी को निश्चित मानकर खर्च करने से पहले विभाग से पुष्टि करें।
+
+☆ सेव करेंमूल स्रोत →
+राष्ट्रीय छात्रवृत्ति पोर्टल: आवेदन से पहले क्या जाँचें
+शिक्षा और रिजल्ट
+
+राष्ट्रीय छात्रवृत्ति पोर्टल पर उपलब्ध योजनाओं की पात्रता, आवेदन की तारीख, संस्थान की जानकारी और आवश्यक दस्तावेज ध्यान से पढ़ें। सभी योजनाएँ हर विद्यार्थी के लिए उपलब्ध नहीं होतीं। आवेदन की स्थिति पोर्टल पर ही जाँचें।
+
+☆ सेव करेंमूल स्रोत →
+रायपुर जिला प्रशासन की आधिकारिक सूचनाएँ कहाँ देखें
+आज की खबरें
+
+रायपुर जिले की प्रशासनिक सूचनाएँ, विभागीय संपर्क और सरकारी वेबसाइटों के लिंक जिला प्रशासन के आधिकारिक पोर्टल पर उपलब्ध होते हैं। किसी स्थानीय योजना, आदेश या सार्वजनिक सूचना की पुष्टि के लिए मूल विभागीय नोटिस खोलें।
+
+☆ सेव करेंमूल स्रोत →
+छत्तीसगढ़ Sewa Setu पोर्टल पर नागरिक सेवाएँ
+ऑनलाइन सेवाएँ
+
+छत्तीसगढ़ Sewa Setu पोर्टल नागरिकों को विभिन्न सरकारी सेवाओं और योजनाओं तक डिजिटल पहुँच देने के लिए बनाया गया है। सेवा चुनने के बाद पात्रता, दस्तावेज, शुल्क और आवेदन की स्थिति से जुड़े निर्देश पढ़ें। केवल आधिकारिक पोर्टल पर ही आवेदन करें।
+
+☆ सेव करेंमूल स्रोत →
+छत्तीसगढ़ शिक्षा पोर्टल पर छात्रवृत्ति और स्कूल सेवाएँ
+शिक्षा और रिजल्ट
+
+छत्तीसगढ़ स्कूल शिक्षा पोर्टल पर स्कूल शिक्षा, छात्रवृत्ति, RTE और संबंधित विभागीय लिंक उपलब्ध हैं। छात्रवृत्ति की पात्रता, आवेदन अवधि और आवश्यक दस्तावेज संबंधित योजना के नवीनतम निर्देशों से जाँचें।
+
+☆ सेव करेंमूल स्रोत →
+खाद और उर्वरक खरीदते समय जरूरी सावधानियाँ
+कृषि और किसान
+
+उर्वरक खरीदते समय अधिकृत विक्रेता से बिल लें और पैकेट पर उत्पाद का नाम, ग्रेड, वजन तथा निर्माता का विवरण जाँचें। मिट्टी परीक्षण और फसल की जरूरत के अनुसार ही उर्वरक उपयोग करें। अज्ञात उत्पाद या बिना लेबल की सामग्री न खरीदें।
+
+☆ सेव करेंमूल स्रोत →
+राशन कार्ड: छत्तीसगढ़ खाद्य विभाग की आधिकारिक सेवाएँ
+सरकारी योजनाएँ
+
+राशन कार्ड, उचित मूल्य दुकान और खाद्य वितरण से जुड़ी जानकारी के लिए छत्तीसगढ़ खाद्य विभाग के आधिकारिक पोर्टल का उपयोग करें। आवेदन या सुधार के लिए आवश्यक दस्तावेज और स्थानीय प्रक्रिया पोर्टल या संबंधित कार्यालय से जाँचें। अपनी निजी जानकारी क
+
+राशन कार्ड, उचित मूल्य दुकान और खाद्य वितरण से जुड़ी जानकारी के लिए छत्तीसगढ़ खाद्य विभाग के आधिकारिक पोर्टल का उपयोग करें। आवेदन या सुधार के लिए आवश्यक दस्तावेज और स्थानीय प्रक्रिया पोर्टल या संबंधित कार्यालय से जाँचें। अपनी निजी जानकारी केवल आधिकारिक वेबसाइट पर दें।
+
+☆ सेव करेंमूल स्रोत →
+छत्तीसगढ़ में भूमि रिकॉर्ड ऑनलाइन कैसे देखें
+ऑनलाइन सेवाएँ
+
+छत्तीसगढ़ के भू-अभिलेख और राजस्व संबंधी ऑनलाइन सेवाओं के लिए राज्य के आधिकारिक राजस्व पोर्टल का उपयोग करें। खसरा, बी-1 या अन्य रिकॉर्ड देखते समय जिला, तहसील और ग्राम का सही चयन करें। ऑनलाइन प्रति और प्रमाणित प्रति की वैधता अलग हो सकती है; ज
+
+छत्तीसगढ़ के भू-अभिलेख और राजस्व संबंधी ऑनलाइन सेवाओं के लिए राज्य के आधिकारिक राजस्व पोर्टल का उपयोग करें। खसरा, बी-1 या अन्य रिकॉर्ड देखते समय जिला, तहसील और ग्राम का सही चयन करें। ऑनलाइन प्रति और प्रमाणित प्रति की वैधता अलग हो सकती है; जरूरत होने पर राजस्व कार्यालय से पुष्टि करें।
+
+☆ सेव करेंमूल स्रोत →
+मौसम और वर्षा की आधिकारिक जानकारी कैसे देखें
+कृषि और किसान
+
+मौसम, वर्षा और चेतावनी की जानकारी के लिए भारत मौसम विज्ञान विभाग की आधिकारिक वेबसाइट देखें। मौसम पूर्वानुमान बदल सकता है; खेती या यात्रा का निर्णय लेते समय नवीनतम जिला-स्तरीय बुलेटिन देखें। SARWAM पर बिना स्रोत और समय के मौसम चेतावनी प्रकाश
+
+मौसम, वर्षा और चेतावनी की जानकारी के लिए भारत मौसम विज्ञान विभाग की आधिकारिक वेबसाइट देखें। मौसम पूर्वानुमान बदल सकता है; खेती या यात्रा का निर्णय लेते समय नवीनतम जिला-स्तरीय बुलेटिन देखें। SARWAM पर बिना स्रोत और समय के मौसम चेतावनी प्रकाशित नहीं की जानी चाहिए।
+
+☆ सेव करेंमूल स्रोत →
+कृषि में बीज खरीदते समय किसान क्या जाँचें
+कृषि और किसान
+
+बीज खरीदते समय पैकेट की सील, फसल और किस्म का नाम, लॉट नंबर, अंकुरण प्रतिशत, शुद्धता, पैकिंग तिथि और वैधता संबंधी विवरण पढ़ें। पक्का बिल लें और पैकेट/टैग सुरक्षित रखें। अपने क्षेत्र और मौसम के अनुकूल किस्म के लिए कृषि विभाग या कृषि विज्ञान क
+
+बीज खरीदते समय पैकेट की सील, फसल और किस्म का नाम, लॉट नंबर, अंकुरण प्रतिशत, शुद्धता, पैकिंग तिथि और वैधता संबंधी विवरण पढ़ें। पक्का बिल लें और पैकेट/टैग सुरक्षित रखें। अपने क्षेत्र और मौसम के अनुकूल किस्म के लिए कृषि विभाग या कृषि विज्ञान केंद्र से सलाह लें।
+
+☆ सेव करेंमूल स्रोत →
+सरकारी नौकरी का फर्जी विज्ञापन पहचानने के 6 तरीके
+सरकारी नौकरी
+
+भर्ती विज्ञापन में विभाग का नाम, आधिकारिक वेबसाइट, विज्ञापन क्रमांक, पदों का विवरण, पात्रता, आवेदन तिथि और संपर्क विवरण जाँचें। केवल सोशल मीडिया पोस्ट या मैसेज के आधार पर भुगतान न करें। संदेह होने पर संबंधित विभाग की आधिकारिक वेबसाइट पर वही
+
+भर्ती विज्ञापन में विभाग का नाम, आधिकारिक वेबसाइट, विज्ञापन क्रमांक, पदों का विवरण, पात्रता, आवेदन तिथि और संपर्क विवरण जाँचें। केवल सोशल मीडिया पोस्ट या मैसेज के आधार पर भुगतान न करें। संदेह होने पर संबंधित विभाग की आधिकारिक वेबसाइट पर वही विज्ञापन खोजें।
+
+☆ सेव करेंमूल स्रोत →
+छत्तीसगढ़ में सरकारी योजनाओं की सही जानकारी कैसे पहचानें
+सरकारी योजनाएँ
+
+किसी भी सरकारी योजना की पात्रता, लाभ राशि, अंतिम तारीख और आवेदन प्रक्रिया जानने के लिए संबंधित विभाग की आधिकारिक वेबसाइट या जिला प्रशासन की सूचना देखें। सोशल मीडिया संदेशों पर भरोसा करके शुल्क या दस्तावेज किसी अनजान व्यक्ति को न भेजें। SARW
+
+किसी भी सरकारी योजना की पात्रता, लाभ राशि, अंतिम तारीख और आवेदन प्रक्रिया जानने के लिए संबंधित विभाग की आधिकारिक वेबसाइट या जिला प्रशासन की सूचना देखें। सोशल मीडिया संदेशों पर भरोसा करके शुल्क या दस्तावेज किसी अनजान व्यक्ति को न भेजें। SARWAM पर प्रकाशित जानकारी के साथ दिया गया स्रोत अवश्य खोलें।
+
+☆ सेव करेंमूल स्रोत →
+मंडी भाव जानने के लिए सरकारी e-NAM पोर्टल का उपयोग
+कृषि और किसान
+
+e-NAM कृषि मंडियों को जोड़ने वाला राष्ट्रीय इलेक्ट्रॉनिक प्लेटफॉर्म है। किसान पोर्टल पर मंडी और उपलब्ध कमोडिटी संबंधी जानकारी देख सकते हैं। प्रदर्शित भाव स्थान, गुणवत्ता और समय के अनुसार बदल सकते हैं; बिक्री से पहले अपनी स्थानीय मंडी में ता
+
+e-NAM कृषि मंडियों को जोड़ने वाला राष्ट्रीय इलेक्ट्रॉनिक प्लेटफॉर्म है। किसान पोर्टल पर मंडी और उपलब्ध कमोडिटी संबंधी जानकारी देख सकते हैं। प्रदर्शित भाव स्थान, गुणवत्ता और समय के अनुसार बदल सकते हैं; बिक्री से पहले अपनी स्थानीय मंडी में ताजा भाव की पुष्टि करें।
+
+☆ सेव करेंमूल स्रोत →
+PM-किसान e-KYC: आधिकारिक प्रक्रिया और सावधानियाँ
+कृषि और किसान
+
+PM-किसान पंजीकृत किसानों के लिए e-KYC अनिवार्य है। आधिकारिक पोर्टल पर उपलब्ध e-KYC सुविधा या अधिकृत CSC केंद्र का उपयोग करें। OTP, आधार विवरण या बैंक जानकारी किसी अनजान कॉलर को न बताएं। स्थिति अपडेट होने में कुछ समय लग सकता है।
+
+☆ सेव करेंमूल स्रोत →
+UPSC सिविल सेवा मुख्य परीक्षा 2026 का परिणाम जारी
+शिक्षा और रिजल्ट
+
+संघ लोक सेवा आयोग (UPSC) ने सिविल सेवा मुख्य परीक्षा 2026 का लिखित परिणाम 5 नवंबर 2026 को जारी कर दिया है।
+यह परीक्षा 21 अगस्त से 30 अगस्त 2026 तक आयोजित की गई थी। लिखित परीक्षा में सफल घोषित उम्मीदवारों को IAS, IPS, IFS और अन्य केंद्रीय से
+
+संघ लोक सेवा आयोग (UPSC) ने सिविल सेवा मुख्य परीक्षा 2026 का लिखित परिणाम 5 नवंबर 2026 को जारी कर दिया है।
+यह परीक्षा 21 अगस्त से 30 अगस्त 2026 तक आयोजित की गई थी। लिखित परीक्षा में सफल घोषित उम्मीदवारों को IAS, IPS, IFS और अन्य केंद्रीय सेवाओं के चयन के लिए Personality Test (Interview) में शामिल होना होगा।
+उम्मीदवार अपना रोल नंबर UPSC की आधिकारिक परिणाम PDF में खोजकर परिणाम देख सकते हैं। उम्मीदवारों की पात्रता और दस्तावेजों का सत्यापन इंटरव्यू के समय किया जाएगा।
+
+☆ सेव करेंमूल स्रोत →
+रबी 2026-27 के लिए खाद सब्सिडी दरें मंजूर
+कृषि और किसान
+
+केंद्र सरकार ने रबी सीजन 2026-27 के लिए फॉस्फेटिक और पोटाशिक (P&K) उर्वरकों पर न्यूट्रिएंट बेस्ड सब्सिडी (NBS) दरों को मंजूरी दी है।
+ये दरें 1 अक्टूबर 2026 से 31 मार्च 2027 तक लागू रहेंगी। इस योजना के तहत नाइट्रोजन (N), फॉस्फोरस (P), पोटैशि
+
+केंद्र सरकार ने रबी सीजन 2026-27 के लिए फॉस्फेटिक और पोटाशिक (P&K) उर्वरकों पर न्यूट्रिएंट बेस्ड सब्सिडी (NBS) दरों को मंजूरी दी है।
+ये दरें 1 अक्टूबर 2026 से 31 मार्च 2027 तक लागू रहेंगी। इस योजना के तहत नाइट्रोजन (N), फॉस्फोरस (P), पोटैशियम (K) और सल्फर (S) के लिए सब्सिडी दरें क्रमशः ₹94.21, ₹66.11, ₹2.38 और ₹10.42 प्रति किलोग्राम निर्धारित की गई हैं।
+सरकार के अनुसार, DAP की उपलब्धता सुनिश्चित करने के लिए ₹1,350 प्रति बैग की विशेष व्यवस्था भी जारी रहेगी।
+ध्यान दें: NBS सब्सिडी खाद कंपनियों को दी जाती है। किसानों को मिलने वाली वास्तविक खुदरा कीमत खाद के प्रकार और सरकारी प्रावधानों पर निर्भर करती है।
+
+☆ सेव करेंमूल स्रोत →
+Stand-Up India योजना 2031 तक जारी
+सरकारी योजनाएँ
+
+केंद्र सरकार ने Stand-Up India योजना को 31 मार्च 2031 तक जारी रखने की मंजूरी दी है। इस योजना का उद्देश्य महिलाओं, अनुसूचित जाति (SC) और अनुसूचित जनजाति (ST) के उद्यमियों को नए व्यवसाय शुरू करने में बैंक ऋण की सुविधा देना है।
+पात्र उद्यमियों
+
+केंद्र सरकार ने Stand-Up India योजना को 31 मार्च 2031 तक जारी रखने की मंजूरी दी है। इस योजना का उद्देश्य महिलाओं, अनुसूचित जाति (SC) और अनुसूचित जनजाति (ST) के उद्यमियों को नए व्यवसाय शुरू करने में बैंक ऋण की सुविधा देना है।
+पात्र उद्यमियों को ₹10 लाख से अधिक और ₹1 करोड़ तक का ऋण मिल सकता है। पात्र क्षेत्र में मैन्युफैक्चरिंग, सर्विस, ट्रेडिंग और कृषि-संबंधित गतिविधियाँ शामिल हैं। ऋण की स्वीकृति बैंक की पात्रता और जाँच पर निर्भर करती है।
+
+☆ सेव करेंमूल स्रोत →
+⭐ प्रमुख सरकारी योजनाएँ
+PM-KISAN
+किसानों के लिए आय सहायता योजना।
+
+आधिकारिक वेबसाइट खोलें →
+प्रधानमंत्री फसल बीमा योजना
+फसल बीमा की जानकारी।
+
+आधिकारिक वेबसाइट खोलें →
+e-NAM
+राष्ट्रीय कृषि बाजार।
+
+आधिकारिक वेबसाइट खोलें →
+🇮🇳 भारत के 15 प्रमुख विभाग
+किसी विभाग पर क्लिक करके उसकी जानकारी और आधिकारिक सेवाएँ देखें।
+
+🌾
+कृषि एवं किसान कल्याण
+किसान, खेती, बीज, फसल और कृषि योजनाएँ।
+
+विभाग देखें →
+🎓
+शिक्षा मंत्रालय
+स्कूल, कॉलेज, परीक्षा, छात्रवृत्ति और उच्च शिक्षा।
+
+विभाग देखें →
+🏥
+स्वास्थ्य एवं परिवार कल्याण
+स्वास्थ्य सेवाएँ, अस्पताल और जनकल्याण योजनाएँ।
+
+विभाग देखें →
+🏦
+वित्त एवं बैंकिंग
+बैंकिंग, वित्तीय सेवाएँ और सरकारी योजनाएँ।
+
+विभाग देखें →
+🏛️
+गृह मंत्रालय
+आंतरिक सुरक्षा, नागरिकता और गृह विभाग की सेवाएँ।
+
+विभाग देखें →
+🏡
+ग्रामीण विकास
+ग्रामीण आवास, रोजगार और गाँवों का विकास।
+
+विभाग देखें →
+🏘️
+पंचायती राज
+ग्राम पंचायत, पंचायत चुनाव और स्थानीय विकास।
+
+विभाग देखें →
+👩‍👧
+महिला एवं बाल विकास
+महिला सशक्तिकरण, पोषण और बाल कल्याण।
+
+विभाग देखें →
+🤝
+सामाजिक न्याय एवं अधिकारिता
+सामाजिक सुरक्षा, पेंशन और सहायता योजनाएँ।
+
+विभाग देखें →
+👷
+श्रम एवं रोजगार
+श्रमिक, कर्मचारी और रोजगार संबंधी सेवाएँ।
+
+विभाग देखें →
+🏭
+सूक्ष्म, लघु एवं मध्यम उद्यम
+छोटे व्यवसाय, उद्योग और उद्यम पंजीयन।
+
+विभाग देखें →
+🧑‍💻
+कौशल विकास एवं उद्यमिता
+कौशल प्रशिक्षण, प्रमाणपत्र और रोजगार योग्य शिक्षा।
+
+विभाग देखें →
+🚗
+सड़क परिवहन एवं राजमार्ग
+ड्राइविंग लाइसेंस, वाहन पंजीयन और सड़क सुरक्षा।
+
+विभाग देखें →
+💻
+इलेक्ट्रॉनिक्स एवं सूचना प्रौद्योगिकी
+डिजिटल इंडिया, ऑनलाइन सेवाएँ और तकनीक।
+
+विभाग देखें →
+🛒
+खाद्य एवं उपभोक्ता मामले
+राशन, सार्वजनिक वितरण और उपभोक्ता अधिकार।
+
+विभाग देखें →
+👥 समुदाय और उपयोगकर्ता
+SARWAM पर उपयोगी जानकारी साझा करने से पहले उसके स्रोत की पुष्टि करें। अभी सार्वजनिक पोस्टिंग सुविधा उपलब्ध नहीं है।
+
+Google से लॉगिन करें लॉगआउट
+अभी लॉगिन नहीं है।
+
+🔖 सेव की गई पोस्ट
+कोई सेव पोस्ट नहीं।
+🧠 आज का क्विज
+10 सामान्य ज्ञान के सवाल • हर सही जवाब पर 1 अंक
+
+क्विज शुरू करने के लिए नीचे बटन दबाएँ।
+क्या आप तैयार हैं?
+क्विज शुरू करें
+🏆 ऑनलाइन लीडरबोर्ड
+1. dile — 10/10
+
+🔐 एडमिन डैशबोर्ड
+एडमिन उपयोग के लिए Google से लॉगिन करें।
+
+SARWAM के बारे में
+SARWAM एक स्वतंत्र डिजिटल सूचना मंच है। इसका उद्देश्य भारत के नागरिकों तक सरकारी योजनाओं, रोजगार, शिक्षा, कृषि, समाचार और ऑनलाइन सेवाओं की जानकारी सरल भाषा में पहुँचाना है।
+
+यह वेबसाइट किसी सरकारी विभाग या मंत्रालय की आधिकारिक वेबसाइट नहीं है।
+
+महत्वपूर्ण सूचना: SARWAM एक स्वतंत्र सूचना मंच है। यह भारत सरकार की आधिकारिक वेबसाइट नहीं है। योजनाओं, भर्ती और आवेदन की अंतिम जानकारी संबंधित सरकारी वेबसाइट से जाँचें।
+SARWAM
+हर जरूरी जानकारी, एक ही जगह।
+स्वतंत्र डिजिटल सूचना मंच — सरकारी वेबसाइट नहीं।
+
+2026
