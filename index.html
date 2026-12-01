@@ -15,6 +15,32 @@ nav{display:flex;gap:13px;flex-wrap:wrap}nav a{color:white;text-decoration:none;
 .hero{background:linear-gradient(120deg,#123b70,#1769aa);color:white;text-align:center;padding:42px 16px}.hero h1{font-size:30px;margin:0 0 8px}
 .container{max-width:1150px;margin:auto;padding:24px 16px}.section{margin:28px 0}.section-title{font-size:22px;color:var(--blue);margin:0 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+ /* SARWAM पोस्ट कार्ड डिजाइन */
+#postList{
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  align-items:start;
+}
+
+#postList .card{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+
+#postList details{
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid #e5ebf3;
+}
+
+#postList details summary{
+  color:var(--cyan);
+  font-weight:bold;
+  cursor:pointer;
+}
+#postList details p{
+  white-space:pre-line;
+  line-height:1.8;
+}
 .card{background:white;border:1px solid #e5ebf3;border-radius:12px;padding:17px;box-shadow:0 3px 12px #15294b0d}
 .department{cursor:pointer;transition:.15s}.department:hover{transform:translateY(-2px)}.emoji{font-size:29px}
 .card h3{color:var(--blue);margin:7px 0}.small{font-size:13px;color:#68758a}.tag{display:inline-block;background:#eaf2ff;color:#15549b;padding:3px 9px;border-radius:18px;font-size:12px;margin-top:8px}
