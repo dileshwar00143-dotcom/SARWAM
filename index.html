@@ -144,15 +144,107 @@ async function loadNews(){
 }
 function savedIds(){try{return JSON.parse(localStorage.getItem("sarwam_saved_posts")||"[]")}catch(e){return []}}
 function toggleSave(id){const ids=savedIds();const next=ids.includes(id)?ids.filter(x=>x!==id):[...ids,id];localStorage.setItem("sarwam_saved_posts",JSON.stringify(next));loadPosts()}
+
 async function loadPosts(){
- const box=document.getElementById("postList"),saved=document.getElementById("savedList");
- if(!sb){box.innerHTML='<div class="card">Supabase कनेक्शन सेट होने के बाद प्रकाशित पोस्ट दिखेंगी।</div>';saved.textContent="Supabase सेटअप बाकी है।";return}
- const {data,error}=await sb.from("posts").select("id,title_hi,title_en,summary_hi,summary_en,content_hi,category,source_url,published_at").eq("status","published").order("published_at",{ascending:false}).limit(30);
- if(error){box.textContent="पोस्ट लोड नहीं हो पाईं: "+error.message;return}
- box.innerHTML="";const ids=savedIds();const savedPosts=[];
- if(!data.length){box.innerHTML='<div class="card">अभी कोई प्रकाशित पोस्ट उपलब्ध नहीं है।</div>'}
- data.forEach(p=>{const c=document.createElement("article");c.className="card";const h=document.createElement("h3");h.textContent=p.title_hi||p.title_en||"जानकारी";const cat=document.createElement("p");cat.className="small";cat.textContent=p.category||"सामान्य";const summary=document.createElement("p");summary.textContent=p.summary_hi||p.summary_en||p.content_hi||"";const save=document.createElement("button");save.className="secondary";save.textContent=ids.includes(p.id)?"★ सेव हटाएँ":"☆ सेव करें";save.onclick=()=>toggleSave(p.id);c.append(h,cat,summary,save);if(p.source_url){const a=document.createElement("a");a.href=p.source_url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="मूल स्रोत →";c.appendChild(a)}box.appendChild(c);if(ids.includes(p.id))savedPosts.push(p)});
- saved.innerHTML="";if(!savedPosts.length)saved.textContent="कोई सेव पोस्ट नहीं।";savedPosts.forEach(p=>{const d=document.createElement("p");d.textContent=p.title_hi||p.title_en;saved.appendChild(d)});
+ const box=document.getElementById("postList");
+ const saved=document.getElementById("savedList");
+
+ if(!sb){
+  box.innerHTML='<div class="card">Supabase कनेक्शन सेट होने के बाद प्रकाशित पोस्ट दिखेंगी।</div>';
+  saved.textContent="Supabase सेटअप बाकी है।";
+  return;
+ }
+
+ const {data,error}=await sb.from("posts")
+  .select("id,title_hi,title_en,summary_hi,summary_en,content_hi,category,source_url,published_at")
+  .eq("status","published")
+  .order("published_at",{ascending:false})
+  .limit(50);
+
+ if(error){
+  box.textContent="पोस्ट लोड नहीं हो पाईं: "+error.message;
+  return;
+ }
+
+ box.innerHTML="";
+ const ids=savedIds();
+ const savedPosts=[];
+ const seen=new Set();
+
+ const filtered=(data||[]).filter(p=>{
+  const title=(p.title_hi||p.title_en||"").trim();
+  const t=title.toLowerCase().replace(/[\s\-–—:।]/g,"");
+
+  // पुराना अक्वान चक्रवात अलर्ट वेबसाइट पर न दिखाएँ
+  if(t.includes("अक्वान") && t.includes("चक्रवात")) return false;
+
+  // समान विषयों के लिए एक ही पोस्ट दिखाएँ
+  let key=t;
+  if(t.includes("pmकिसान") || t.includes("pmkisan")) key="pm-kisan";
+  else if(t.includes("digilocker")) key="digilocker";
+  else if(t.includes("राशनकार्ड")) key="ration-card";
+
+  if(seen.has(key)) return false;
+  seen.add(key);
+  return true;
+ });
+
+ if(!filtered.length){
+  box.innerHTML='<div class="card">अभी कोई प्रकाशित पोस्ट उपलब्ध नहीं है।</div>';
+ }
+
+ filtered.forEach(p=>{
+  const c=document.createElement("article");
+  c.className="card";
+
+  const h=document.createElement("h3");
+  h.textContent=p.title_hi||p.title_en||"जानकारी";
+
+  const cat=document.createElement("p");
+  cat.className="small";
+  cat.textContent=p.category||"सामान्य";
+
+  const summary=document.createElement("p");
+  summary.textContent=p.summary_hi||p.summary_en||p.content_hi||"";
+
+  const save=document.createElement("button");
+  save.className="secondary";
+  save.textContent=ids.includes(p.id)?"★ सेव हटाएँ":"☆ सेव करें";
+  save.onclick=()=>toggleSave(p.id);
+
+  c.append(h,cat,summary,save);
+
+  if(p.source_url){
+   try{
+    const cleanUrl=p.source_url.replace(/[\u2060\u200B-\u200D\uFEFF]/g,"").trim();
+    const u=new URL(cleanUrl);
+
+    if(["https:","http:"].includes(u.protocol)){
+     const a=document.createElement("a");
+     a.href=u.href;
+     a.target="_blank";
+     a.rel="noopener noreferrer";
+     a.textContent="मूल स्रोत →";
+     c.appendChild(a);
+    }
+   }catch(e){}
+  }
+
+  box.appendChild(c);
+
+  if(ids.includes(p.id)) savedPosts.push(p);
+ });
+
+ saved.innerHTML="";
+ if(!savedPosts.length){
+  saved.textContent="कोई सेव पोस्ट नहीं।";
+ }else{
+  savedPosts.forEach(p=>{
+   const d=document.createElement("p");
+   d.textContent=p.title_hi||p.title_en||"जानकारी";
+   saved.appendChild(d);
+  });
+ }
 }
 async function signIn(){
  if(!sb){alert("पहले Supabase Publishable Key सेट करें।");return}
