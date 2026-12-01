@@ -478,9 +478,9 @@ async function publishPost(){
  const title=document.getElementById("postTitle").value.trim(),category=document.getElementById("postCategory").value.trim(),summary=document.getElementById("postSummary").value.trim(),content=document.getElementById("postContent").value.trim(),source=document.getElementById("postSource").value.trim(),titleEn=document.getElementById("postTitleEn").value.trim();
  if(!title||!category||!content){msg.textContent="हिंदी शीर्षक, श्रेणी और पूरी जानकारी भरें।";return}
  if(source&&!/^https?:\/\//i.test(source)){msg.textContent="स्रोत लिंक https:// से शुरू होना चाहिए।";return}
- const {error}=await sb.from("posts").insert({title_hi:title,title_en:titleEn||null,summary_hi:summary||null,content_hi:content,category,source_url:source||null,status:"published",published_at:new Date().toISOString(),verification_status:"pending"});
+ const {error}=await sb.from("posts").insert({title_hi:title,title_en:titleEn||null,summary_hi:summary||null,content_hi:content,category,source_url:source||null,status:"draft",published_at:null,verification_status:"needs_review"});
  if(error){msg.textContent="पोस्ट सेव नहीं हुई: "+error.message;return}
- msg.textContent="पोस्ट प्रकाशित हो गई।";["postTitle","postTitleEn","postCategory","postSummary","postContent","postSource"].forEach(id=>document.getElementById(id).value="");loadPosts();
+ msg.textContent="पोस्ट समीक्षा के लिए सुरक्षित रूप से सेव हो गई।";["postTitle","postTitleEn","postCategory","postSummary","postContent","postSource"].forEach(id=>document.getElementById(id).value="");loadPosts();
 }
 
 const quizQuestions = [
