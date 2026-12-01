@@ -388,9 +388,18 @@ async function loadPosts(){
   save.className="secondary";
   save.textContent=ids.includes(p.id)?"★ सेव हटाएँ":"☆ सेव करें";
   save.onclick=()=>toggleSave(p.id);
+c.append(h,cat,summary,save);
+  if(p.content_hi){
+  const full=document.createElement("details");
+  const label=document.createElement("summary");
+  label.textContent="पूरी जानकारी पढ़ें";
 
-  c.append(h,cat,summary,save);
+  const body=document.createElement("p");
+  body.textContent=p.content_hi;
 
+  full.append(label,body);
+  c.appendChild(full);
+}
   if(p.source_url){
    try{
     const cleanUrl=p.source_url.replace(/[\u2060\u200B-\u200D\uFEFF]/g,"").trim();
