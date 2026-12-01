@@ -98,8 +98,42 @@ footer{background:#102d52;color:#e5edf7;text-align:center;padding:25px;margin-to
     <div id="leaderboard">लीडरबोर्ड लोड हो रहा है...</div>
   </div>
 </section>
-  <section class="section" id="adminPanel"><h2 class="section-title">🔐 एडमिन डैशबोर्ड</h2><div class="card"><p id="adminStatus">एडमिन लॉगिन की जाँच...</p><div id="adminTools" class="hidden"><h3>नई जानकारी पोस्ट करें</h3><input id="postTitle" placeholder="हिंदी शीर्षक"><input id="postTitleEn" placeholder="English title (वैकल्पिक)"><input id="postCategory" placeholder="विभाग / श्रेणी"><textarea id="postSummary" placeholder="हिंदी सारांश"></textarea><textarea id="postContent" placeholder="पूरी जानकारी"></textarea><input id="postSource" type="url" placeholder="आधिकारिक स्रोत लिंक (https://...)"><button onclick="publishPost()">पोस्ट प्रकाशित करें</button><p id="adminMessage" class="small"></p></div></div></section>
-  <section class="section" id="about"><h2 class="section-title">SARWAM के बारे में</h2><div class="card"><p><strong>SARWAM</strong> एक स्वतंत्र डिजिटल सूचना मंच है। इसका उद्देश्य भारत के नागरिकों तक सरकारी योजनाओं, रोजगार, शिक्षा, कृषि, समाचार और ऑनलाइन सेवाओं की जानकारी सरल भाषा में पहुँचाना है।</p><p>यह वेबसाइट किसी सरकारी विभाग या मंत्रालय की आधिकारिक वेबसाइट नहीं है।</p></div></section>
+
+<section class="section" id="adminPanel">
+  <h2 class="section-title">🔐 एडमिन डैशबोर्ड</h2>
+
+  <div class="card">
+    <p id="adminStatus">एडमिन लॉगिन की जाँच...</p>
+
+    <div id="adminTools" class="hidden">
+
+      <h3>📝 नई जानकारी पोस्ट करें</h3>
+
+      <input id="postTitle" placeholder="हिंदी शीर्षक">
+      <input id="postTitleEn" placeholder="English title (वैकल्पिक)">
+      <input id="postCategory" placeholder="विभाग / श्रेणी">
+      <textarea id="postSummary" placeholder="हिंदी सारांश"></textarea>
+      <textarea id="postContent" placeholder="पूरी जानकारी"></textarea>
+      <input id="postSource" type="url" placeholder="आधिकारिक स्रोत लिंक (https://...)">
+
+      <button onclick="publishPost()">समीक्षा के लिए सेव करें</button>
+      <p id="adminMessage" class="small"></p>
+
+      <hr>
+
+      <h3>📋 लंबित पोस्ट की समीक्षा</h3>
+      <p class="small">यहाँ समीक्षा की प्रतीक्षा कर रही पोस्ट दिखाई देंगी।</p>
+
+      <button class="secondary" onclick="loadPendingPosts()">लंबित पोस्ट रिफ्रेश करें</button>
+
+      <div id="pendingPosts" style="margin-top:15px">
+        लंबित पोस्ट लोड होने की प्रतीक्षा में...
+      </div>
+
+    </div>
+  </div>
+</section>
+
   <div class="notice"><strong>महत्वपूर्ण सूचना:</strong> SARWAM एक स्वतंत्र सूचना मंच है। यह भारत सरकार की आधिकारिक वेबसाइट नहीं है। योजनाओं, भर्ती और आवेदन की अंतिम जानकारी संबंधित सरकारी वेबसाइट से जाँचें।</div>
  </div>
 </main>
@@ -480,9 +514,61 @@ async function publishPost(){
  if(source&&!/^https?:\/\//i.test(source)){msg.textContent="स्रोत लिंक https:// से शुरू होना चाहिए।";return}
  const {error}=await sb.from("posts").insert({title_hi:title,title_en:titleEn||null,summary_hi:summary||null,content_hi:content,category,source_url:source||null,status:"draft",published_at:null,verification_status:"needs_review"});
  if(error){msg.textContent="पोस्ट सेव नहीं हुई: "+error.message;return}
- msg.textContent="पोस्ट समीक्षा के लिए सुरक्षित रूप से सेव हो गई।";["postTitle","postTitleEn","postCategory","postSummary","postContent","postSource"].forEach(id=>document.getElementById(id).value="");loadPosts();
+ msg.textContent="पोस्ट समीक्षा के लिए सुरक्षित रूप से सेव हो गई।";["postTitle","postTitleEn","postCategory","postSummary","postContent","postSource"].forEach(id=>document.getElementById(id).value="");loadPosts();loadPendingPosts();
 }
+// SARWAM: लंबित पोस्ट की समीक्षा
+async function loadPendingPosts() {
+  const box = document.getElementById("pendingPosts");
+  if (!box) return;
 
+  box.textContent = "लंबित पोस्ट लोड हो रही हैं...";
+
+  const { data, error } = await sb
+    .from("posts")
+    .select("id,title_hi,summary_hi,content_hi,category,source_url,created_at")
+    .eq("status", "draft")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    box.textContent = "पोस्ट लोड नहीं हुई: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    box.textContent = "अभी कोई लंबित पोस्ट नहीं है।";
+    return;
+  }
+
+  box.replaceChildren();
+
+  data.forEach(post => {
+    const card = document.createElement("div");
+    card.style.cssText =
+      "border:1px solid #ddd;border-radius:10px;padding:14px;margin:12px 0;background:#fff";
+
+    const title = document.createElement("h4");
+    title.textContent = post.title_hi || "बिना शीर्षक";
+
+    const category = document.createElement("p");
+    category.textContent = "विभाग: " + (post.category || "नहीं दिया गया");
+
+    const summary = document.createElement("p");
+    summary.textContent = post.summary_hi || post.content_hi || "";
+
+    card.append(title, category, summary);
+
+    if (post.source_url) {
+      const link = document.createElement("a");
+      link.href = post.source_url;
+      link.textContent = "स्रोत लिंक खोलें";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      card.append(link);
+    }
+
+    box.append(card);
+  });
+}
 const quizQuestions = [
  {q:"भारत की राजधानी क्या है?",o:["मुंबई","नई दिल्ली","कोलकाता","चेन्नई"],a:1},
  {q:"भारत का राष्ट्रीय पशु कौन है?",o:["शेर","हाथी","बाघ","घोड़ा"],a:2},
