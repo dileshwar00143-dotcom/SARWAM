@@ -148,46 +148,77 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Gk5mF0rG49LhuV1H9HqXQg_PSgSUiZw
 const ADMIN_USER_ID = "fdf131b5-5c4a-456f-bc95-858bec10336c";
 const supabaseReady = SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_") || SUPABASE_PUBLISHABLE_KEY.startsWith("eyJ");
 const sb = (window.supabase && supabaseReady) ? window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY) : null;
-
 const departments = [
 {
  id:"agriculture",
  name:"कृषि एवं किसान कल्याण",
  emoji:"🌾",
  description:"किसान, खेती, बीज, फसल और कृषि योजनाएँ।",
- about:"भारत के किसानों के लिए सरकारी योजनाओं, कृषि तकनीक, फसल बीमा, मिट्टी की जाँच, मंडी भाव और खेती से जुड़ी उपयोगी जानकारी।",
- services:[
-  "PM-KISAN पंजीयन और किस्त की स्थिति",
-  "प्रधानमंत्री फसल बीमा योजना",
-  "किसान क्रेडिट कार्ड (KCC)",
-  "बीज की गुणवत्ता और उपलब्धता",
-  "खाद एवं उर्वरक की जानकारी",
-  "मिट्टी परीक्षण और Soil Health Card",
-  "कृषि यंत्र और मशीनरी सहायता",
-  "e-NAM और मंडी भाव",
-  "कृषि मौसम और वर्षा की जानकारी",
-  "बागवानी और जैविक खेती",
-  "कृषि प्रशिक्षण और विशेषज्ञ सलाह",
-  "कृषि विभाग की सरकारी अधिसूचनाएँ"
- ],
- links:[
-  ["कृषि एवं किसान कल्याण मंत्रालय","https://agriwelfare.gov.in/"],
-  ["PM-KISAN पोर्टल","https://pmkisan.gov.in/"],
-  ["प्रधानमंत्री फसल बीमा योजना","https://pmfby.gov.in/"],
-  ["e-NAM राष्ट्रीय कृषि बाजार","https://www.enam.gov.in/"],
-  ["Soil Health Card","https://soilhealth.dac.gov.in/"],
-  ["Agmarknet मंडी जानकारी","https://www.agmarknet.gov.in/"],
-  ["कृषि मशीनरी पोर्टल","https://agrimachinery.nic.in/"]
- ],
+ about:"किसानों के लिए सरकारी योजनाएँ, कृषि तकनीक, फसल बीमा और मंडी भाव।",
+ services:["PM-KISAN","फसल बीमा","किसान क्रेडिट कार्ड","बीज एवं खाद","मिट्टी परीक्षण","कृषि यंत्र","मंडी भाव"],
+ links:[["कृषि मंत्रालय","https://agriwelfare.gov.in/"],["PM-KISAN","https://pmkisan.gov.in/"],["फसल बीमा","https://pmfby.gov.in/"]],
  featuredSchemes:[
-  ["PM-KISAN","पात्र किसान परिवारों के लिए आय सहायता और किस्त की स्थिति।","https://pmkisan.gov.in/"],
-  ["प्रधानमंत्री फसल बीमा योजना","फसल बीमा, आवेदन, पॉलिसी की स्थिति और फसल नुकसान की सूचना।","https://pmfby.gov.in/"],
-  ["e-NAM","कृषि मंडियों और उपलब्ध बाजार भाव की जानकारी।","https://www.enam.gov.in/"],
-  ["Soil Health Card","मिट्टी की जाँच और पोषक तत्वों की जानकारी।","https://soilhealth.dac.gov.in/"],
-  ["Agmarknet","विभिन्न मंडियों के कृषि बाजार भाव और आवक की जानकारी।","https://www.agmarknet.gov.in/"],
-  ["कृषि मशीनरी पोर्टल","कृषि यंत्रों और मशीनीकरण से संबंधित सरकारी जानकारी।","https://agrimachinery.nic.in/"]
+  ["PM-KISAN","किसान आय सहायता की जानकारी।","https://pmkisan.gov.in/"],
+  ["फसल बीमा योजना","फसल बीमा की जानकारी।","https://pmfby.gov.in/"],
+  ["e-NAM","राष्ट्रीय कृषि बाजार।","https://www.enam.gov.in/"]
  ]
 },
+{
+ id:"education",name:"शिक्षा मंत्रालय",emoji:"🎓",description:"स्कूल, कॉलेज, छात्रवृत्ति और शिक्षा।",
+ about:"शिक्षा, परीक्षा, छात्रवृत्ति और उच्च शिक्षा की जानकारी।",services:["स्कूल शिक्षा","उच्च शिक्षा","छात्रवृत्ति","परीक्षा और परिणाम"],links:[["शिक्षा मंत्रालय","https://www.education.gov.in/"]]
+},
+{
+ id:"health",name:"स्वास्थ्य एवं परिवार कल्याण",emoji:"🏥",description:"स्वास्थ्य सेवाएँ और सरकारी स्वास्थ्य योजनाएँ।",
+ about:"स्वास्थ्य सेवाओं और सरकारी स्वास्थ्य कार्यक्रमों की जानकारी।",services:["आयुष्मान भारत","स्वास्थ्य योजनाएँ","अस्पताल सेवाएँ"],links:[["स्वास्थ्य मंत्रालय","https://mohfw.gov.in/"]]
+},
+{
+ id:"finance",name:"वित्त मंत्रालय",emoji:"💰",description:"बैंकिंग, बजट और वित्तीय सेवाएँ।",
+ about:"बैंकिंग, वित्तीय समावेशन और सरकारी वित्तीय योजनाएँ।",services:["जन धन योजना","बैंकिंग जानकारी","वित्तीय जागरूकता"],links:[["वित्त मंत्रालय","https://finmin.gov.in/"]]
+},
+{
+ id:"home",name:"गृह मंत्रालय",emoji:"🏛️",description:"आंतरिक सुरक्षा और नागरिक सेवाएँ।",
+ about:"गृह मंत्रालय और नागरिक सुरक्षा से जुड़ी जानकारी।",services:["नागरिक सेवाएँ","आपदा प्रबंधन","आधिकारिक अधिसूचनाएँ"],links:[["गृह मंत्रालय","https://www.mha.gov.in/"]]
+},
+{
+ id:"rural",name:"ग्रामीण विकास मंत्रालय",emoji:"🏡",description:"ग्रामीण रोजगार और ग्रामीण आवास।",
+ about:"ग्रामीण विकास, रोजगार और आवास योजनाएँ।",services:["मनरेगा","ग्रामीण आवास","ग्रामीण विकास"],links:[["ग्रामीण विकास मंत्रालय","https://rural.gov.in/"]]
+},
+{
+ id:"panchayat",name:"पंचायती राज मंत्रालय",emoji:"🏘️",description:"ग्राम पंचायत और स्थानीय विकास।",
+ about:"पंचायतों और स्थानीय स्वशासन की जानकारी।",services:["ग्राम पंचायत","e-GramSwaraj","पंचायत विकास"],links:[["पंचायती राज मंत्रालय","https://panchayat.gov.in/"]]
+},
+{
+ id:"women",name:"महिला एवं बाल विकास",emoji:"👩‍👧",description:"महिला और बाल कल्याण योजनाएँ।",
+ about:"महिलाओं और बच्चों के लिए सरकारी योजनाएँ।",services:["पोषण अभियान","महिला कल्याण","बाल संरक्षण"],links:[["महिला एवं बाल विकास मंत्रालय","https://wcd.gov.in/"]]
+},
+{
+ id:"social",name:"सामाजिक न्याय एवं अधिकारिता",emoji:"🤝",description:"सामाजिक सहायता और समावेशन।",
+ about:"सामाजिक सुरक्षा और अधिकारिता संबंधी जानकारी।",services:["सामाजिक पेंशन","दिव्यांगजन सहायता","कल्याण योजनाएँ"],links:[["सामाजिक न्याय मंत्रालय","https://socialjustice.gov.in/"]]
+},
+{
+ id:"labour",name:"श्रम एवं रोजगार मंत्रालय",emoji:"👷",description:"श्रमिक, रोजगार और सामाजिक सुरक्षा।",
+ about:"श्रमिकों के पंजीकरण और रोजगार सेवाओं की जानकारी।",services:["ई-श्रम","EPFO","ESIC","रोजगार"],links:[["श्रम मंत्रालय","https://labour.gov.in/"]]
+},
+{
+ id:"msme",name:"सूक्ष्म, लघु एवं मध्यम उद्यम",emoji:"🏭",description:"छोटे कारोबार और उद्यमिता।",
+ about:"MSME पंजीकरण और कारोबार सहायता की जानकारी।",services:["उद्यम पंजीकरण","Startup India","व्यवसाय सहायता"],links:[["MSME मंत्रालय","https://msme.gov.in/"]]
+},
+{
+ id:"skill",name:"कौशल विकास मंत्रालय",emoji:"🛠️",description:"कौशल प्रशिक्षण और रोजगार योग्य शिक्षा।",
+ about:"कौशल प्रशिक्षण और प्रमाणन कार्यक्रमों की जानकारी।",services:["Skill India","प्रशिक्षण","कौशल प्रमाणपत्र"],links:[["कौशल विकास मंत्रालय","https://www.msde.gov.in/"]]
+},
+{
+ id:"transport",name:"सड़क परिवहन एवं राजमार्ग",emoji:"🚘",description:"वाहन, ड्राइविंग लाइसेंस और परिवहन।",
+ about:"वाहन पंजीकरण और परिवहन सेवाओं की जानकारी।",services:["ड्राइविंग लाइसेंस","वाहन पंजीकरण","ई-चालान"],links:[["Parivahan","https://parivahan.gov.in/"]]
+},
+{
+ id:"meity",name:"इलेक्ट्रॉनिक्स एवं सूचना प्रौद्योगिकी",emoji:"💻",description:"डिजिटल सेवाएँ और तकनीक।",
+ about:"डिजिटल इंडिया और ऑनलाइन सरकारी सेवाओं की जानकारी।",services:["DigiLocker","UMANG","Digital India"],links:[["MeitY","https://www.meity.gov.in/"]]
+},
+{
+ id:"food",name:"खाद्य एवं सार्वजनिक वितरण",emoji:"🍚",description:"राशन, खाद्य सुरक्षा और उपभोक्ता सेवाएँ।",
+ about:"राशन और सार्वजनिक वितरण प्रणाली की जानकारी।",services:["राशन कार्ड","खाद्य सुरक्षा","उपभोक्ता सहायता"],links:[["खाद्य एवं सार्वजनिक वितरण विभाग","https://dfpd.gov.in/"]]
+}
 ];
 // SARWAM: सभी विभागों की प्रमुख योजनाएँ और आधिकारिक सेवाएँ
 const departmentSchemes = {
