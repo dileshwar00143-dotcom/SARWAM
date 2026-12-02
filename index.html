@@ -516,10 +516,16 @@ async function publishPost(){
  if(error){msg.textContent="पोस्ट सेव नहीं हुई: "+error.message;return}
  msg.textContent="पोस्ट समीक्षा के लिए सुरक्षित रूप से सेव हो गई।";["postTitle","postTitleEn","postCategory","postSummary","postContent","postSource"].forEach(id=>document.getElementById(id).value="");loadPosts();loadPendingPosts();
 }
+
 // SARWAM: लंबित पोस्ट की समीक्षा
 async function loadPendingPosts() {
   const box = document.getElementById("pendingPosts");
   if (!box) return;
+
+  if (!sb) {
+    box.textContent = "Supabase कनेक्शन उपलब्ध नहीं है।";
+    return;
+  }
 
   box.textContent = "लंबित पोस्ट लोड हो रही हैं...";
 
@@ -534,17 +540,17 @@ async function loadPendingPosts() {
     return;
   }
 
+  box.replaceChildren();
+
   if (!data || data.length === 0) {
     box.textContent = "अभी कोई लंबित पोस्ट नहीं है।";
     return;
   }
 
-  box.replaceChildren();
-
   data.forEach(post => {
     const card = document.createElement("div");
-    card.style.cssText =
-      "border:1px solid #ddd;border-radius:10px;padding:14px;margin:12px 0;background:#fff";
+    card.className = "card";
+    card.style.margin = "12px 0";
 
     const title = document.createElement("h4");
     title.textContent = post.title_hi || "बिना शीर्षक";
@@ -563,10 +569,10 @@ async function loadPendingPosts() {
       link.textContent = "स्रोत लिंक खोलें";
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      card.append(link);
+      card.appendChild(link);
     }
 
-    box.append(card);
+    box.appendChild(card);
   });
 }
 const quizQuestions = [
