@@ -503,7 +503,7 @@ async function refreshAuth(){
  const {data:{session}}=await sb.auth.getSession();
  if(!session){auth.textContent="अभी लॉगिन नहीं है।";admin.textContent="एडमिन उपयोग के लिए Google से लॉगिन करें।";tools.classList.add("hidden");return}
  auth.textContent="लॉगिन: "+(session.user.email||"उपयोगकर्ता");
- if(session.user.id===ADMIN_USER_ID){admin.textContent="एडमिन सत्यापित। RLS नीति भी अनुमति जाँचेगी।";tools.classList.remove("hidden")}
+ if(session.user.id===ADMIN_USER_ID){admin.textContent="एडमिन सत्यापित। RLS नीति भी अनुमति जाँचेगी।";tools.classList.remove("hidden");loadPendingPosts();}
  else{admin.textContent="लॉगिन है, लेकिन इस खाते को एडमिन अनुमति नहीं है।";tools.classList.add("hidden")}
 }
 async function publishPost(){
@@ -516,7 +516,6 @@ async function publishPost(){
  if(error){msg.textContent="पोस्ट सेव नहीं हुई: "+error.message;return}
  msg.textContent="पोस्ट समीक्षा के लिए सुरक्षित रूप से सेव हो गई।";["postTitle","postTitleEn","postCategory","postSummary","postContent","postSource"].forEach(id=>document.getElementById(id).value="");loadPosts();loadPendingPosts();
 }
-
 // SARWAM: लंबित पोस्ट की समीक्षा
 async function loadPendingPosts() {
   const box = document.getElementById("pendingPosts");
@@ -533,6 +532,7 @@ async function loadPendingPosts() {
     .from("posts")
     .select("id,title_hi,summary_hi,content_hi,category,source_url,created_at")
     .eq("status", "draft")
+    .eq("verification_status", "needs_review")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -572,8 +572,79 @@ async function loadPendingPosts() {
       card.appendChild(link);
     }
 
+    const buttons = document.createElement("div");
+    buttons.style.display = "flex";
+    buttons.style.flexWrap = "wrap";
+    buttons.style.gap = "8px";
+    buttons.style.marginTop = "12px";
+
+    const approve = document.createElement("button");
+    approve.textContent = "✓ Approve और Publish";
+    approve.onclick = () => reviewPost(post.id, "approve");
+
+    const reject = document.createElement("button");
+    reject.textContent = "✕ Reject";
+    reject.onclick = () => reviewPost(post.id, "reject");
+
+    const remove = document.createElement("button");
+    remove.textContent = "Delete";
+    remove.onclick = () => reviewPost(post.id, "delete");
+
+    buttons.append(approve, reject, remove);
+    card.appendChild(buttons);
     box.appendChild(card);
   });
+}
+
+// SARWAM: पोस्ट Approve, Reject और Delete
+async function reviewPost(id, action) {
+  if (!sb) {
+    alert("Supabase कनेक्शन उपलब्ध नहीं है।");
+    return;
+  }
+
+  if (!confirm("क्या आप यह कार्रवाई करना चाहते हैं?")) return;
+
+  let result;
+
+  if (action === "approve") {
+    result = await sb
+      .from("posts")
+      .update({
+        status: "published",
+        verification_status: "verified",
+        published_at: new Date().toISOString()
+      })
+      .eq("id", id)
+      .eq("status", "draft");
+  } 
+  else if (action === "reject") {
+    result = await sb
+      .from("posts")
+      .update({
+        verification_status: "rejected"
+      })
+      .eq("id", id)
+      .eq("status", "draft");
+  } 
+  else if (action === "delete") {
+    result = await sb
+      .from("posts")
+      .delete()
+      .eq("id", id)
+      .eq("status", "draft");
+  } 
+  else {
+    return;
+  }
+
+  if (result.error) {
+    alert("कार्रवाई सफल नहीं हुई: " + result.error.message);
+    return;
+  }
+
+  alert("कार्रवाई पूरी हुई।");
+  loadPendingPosts();
 }
 const quizQuestions = [
  {q:"भारत की राजधानी क्या है?",o:["मुंबई","नई दिल्ली","कोलकाता","चेन्नई"],a:1},
