@@ -218,7 +218,48 @@ footer{background:#102d52;color:#e5edf7;text-align:center;padding:25px;margin-to
 </section>
 
   <section class="section" id="community"><h2 class="section-title">👥 समुदाय और उपयोगकर्ता</h2><div class="card"><p>SARWAM पर उपयोगी जानकारी साझा करने से पहले उसके स्रोत की पुष्टि करें। अभी सार्वजनिक पोस्टिंग सुविधा उपलब्ध नहीं है।</p><button onclick="signIn()">Google से लॉगिन करें</button> <button class="secondary" onclick="signOut()">लॉगआउट</button><p id="authStatus" class="small">लॉगिन स्थिति जाँची जा रही है...</p><div id="savedBox"><h3>🔖 सेव की गई पोस्ट</h3><div id="savedList" class="small">कोई सेव पोस्ट नहीं।</div></div></div></section>
- <section class="section">
+
+<section class="section" id="contact">
+  <h2 class="section-title">📩 संपर्क करें और सुझाव दें</h2>
+
+  <div class="card">
+    <h3>हमसे संपर्क करें</h3>
+    <p>आप SARWAM को सुझाव, शिकायत या गलत जानकारी में सुधार का अनुरोध भेज सकते हैं।</p>
+
+    <form action="mailto:dileshwar00143@gmail.com"
+      method="post" enctype="text/plain">
+
+      <label>आपका नाम</label>
+      <input type="text" name="name" placeholder="अपना नाम लिखें" required>
+
+      <label>आपका ईमेल</label>
+      <input type="email" name="email" placeholder="अपना ईमेल लिखें" required>
+
+      <label>संदेश का प्रकार</label>
+      <select name="type" required>
+        <option value="">चुनें</option>
+        <option>सुझाव</option>
+        <option>शिकायत</option>
+        <option>गलत जानकारी में सुधार</option>
+        <option>अन्य</option>
+      </select>
+
+      <label>आपका संदेश</label>
+      <textarea name="message" placeholder="अपना संदेश लिखें" required></textarea>
+
+      <button type="submit">संदेश भेजें</button>
+    </form>
+
+    <p class="small">
+      ईमेल भेजने के लिए आपके डिवाइस में ईमेल ऐप या मेल सेवा सेट होनी चाहिए।
+    </p>
+    <p class="small">
+      संपर्क ईमेल: dileshwar00143@gmail.com
+    </p>
+  </div>
+</section>
+
+  <section class="section">
   <h2 class="section-title">🧠 आज का क्विज</h2>
   <div class="card">
     <p class="small">10 सामान्य ज्ञान के सवाल • हर सही जवाब पर 1 अंक</p>
