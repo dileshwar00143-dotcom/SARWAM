@@ -158,7 +158,41 @@ footer{background:#102d52;color:#e5edf7;text-align:center;padding:25px;margin-to
   <section class="section" id="posts"><h2 class="section-title">📢 SARWAM जानकारी पोस्ट</h2><div class="grid" id="postList"><div class="card">प्रकाशित पोस्ट लोड हो रही हैं...</div></div></section>
   <section class="section" id="schemes"><h2 class="section-title">⭐ प्रमुख योजनाएँ और सरकारी सेवाएँ</h2><div class="grid" id="featuredSchemes"></div></section>
   <section class="section" id="departments"><h2 class="section-title">🇮🇳 भारत के 15 प्रमुख विभाग</h2><p class="small">किसी विभाग पर क्लिक करके उसकी जानकारी और आधिकारिक सेवाएँ देखें।</p><div class="grid" id="departmentGrid"></div><p id="noResults" class="hidden">आपकी खोज से संबंधित कोई विभाग नहीं मिला।</p></section>
+<section class="section" id="about">
+  <h2 class="section-title">ℹ️ SARWAM के बारे में</h2>
 
+  <div class="card">
+    <h3>हर जरूरी जानकारी, एक ही जगह।</h3>
+
+    <p>
+      SARWAM भारत के नागरिकों के लिए बनाया गया एक स्वतंत्र डिजिटल सूचना मंच है।
+    </p>
+
+    <p>
+      यहाँ सरकारी योजनाओं, सरकारी नौकरियों, शिक्षा, परीक्षा परिणाम,
+      कृषि, समाचार और जरूरी ऑनलाइन सेवाओं से जुड़ी उपयोगी जानकारी
+      सरल भाषा में उपलब्ध कराने का प्रयास किया जाता है।
+    </p>
+
+    <h3>हमारा उद्देश्य</h3>
+    <p>
+      नागरिकों को उपयोगी जानकारी और संबंधित आधिकारिक स्रोतों तक
+      पहुँचने में मदद करना।
+    </p>
+
+    <h3>जानकारी की पुष्टि</h3>
+    <p>
+      योजनाओं, भर्ती, आवेदन और सेवाओं की अंतिम जानकारी के लिए
+      संबंधित सरकारी विभाग की आधिकारिक वेबसाइट अवश्य देखें।
+    </p>
+
+    <h3>स्वतंत्रता और अस्वीकरण</h3>
+    <p>
+      SARWAM एक स्वतंत्र निजी सूचना मंच है। इसका भारत सरकार
+      या किसी सरकारी विभाग से आधिकारिक संबंध नहीं है।
+    </p>
+  </div>
+</section>
 <section class="section" id="support">
   <h2 class="section-title">❤️ SARWAM का सहयोग करें</h2>
 
@@ -335,7 +369,7 @@ footer{background:#102d52;color:#e5edf7;text-align:center;padding:25px;margin-to
   Terms & Conditions (उपयोग की शर्तें)
 </a>
    <br><br>
-<a href="contact.html" style="color:#ffffff;text-decoration:underline;">
+<a href="#contact" style="color:#ffffff;text-decoration:underline;">
   Contact Us (संपर्क करें)
 </a>
   </p>
@@ -648,7 +682,7 @@ async function loadPosts(){
  }
 
  const {data,error}=await sb.from("posts")
-  .select("id,title_hi,title_en,summary_hi,summary_en,content_hi,category,source_url,published_at")
+  .select("id,title_hi,title_en,summary_hi,summary_en,content_hi,category,source_url,published_at,created_at")
   .eq("status","published")
   .order("published_at",{ascending:false})
   .limit(50);
