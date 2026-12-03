@@ -108,6 +108,14 @@ footer{background:#102d52;color:#e5edf7;text-align:center;padding:25px;margin-to
       <button onclick="document.getElementById('departments').scrollIntoView({behavior:'smooth'})">किसान सेवाएँ</button>
     </div>
 
+<div class="card">
+  <h3>🔮 आज का राशिफल</h3>
+  <p>12 राशियों का दैनिक राशिफल पढ़ें।</p>
+  <button onclick="document.getElementById('rashifal').scrollIntoView({behavior:'smooth'})">
+    राशिफल देखें
+  </button>
+</div>
+
     <div class="card">
       <h3>📰 आज की खबरें</h3>
       <p>महत्वपूर्ण समाचार और उनके मूल स्रोत देखें।</p>
@@ -121,6 +129,23 @@ footer{background:#102d52;color:#e5edf7;text-align:center;padding:25px;margin-to
     </div>
 
   </div>
+ 
+<!-- DAILY RASHIFAL SECTION -->
+<section class="section" id="rashifal">
+  <h2 class="section-title">🔮 आज का राशिफल</h2>
+  <p>12 राशियों का दैनिक राशिफल पढ़ें।</p>
+  <p id="rashifalDate"></p>
+
+  <div class="grid" id="rashifalList">
+    <div class="card">राशिफल लोड हो रहा है...</div>
+  </div>
+
+  <p class="small">
+    यह जानकारी केवल मनोरंजन और सामान्य रुचि के लिए है।
+    इसे निश्चित भविष्यवाणी न मानें।
+  </p>
+</section>
+
 <div class="card">
   <h3>🔔 आज के नए अपडेट</h3>
  <div id="dailyLatestPosts">
@@ -1080,5 +1105,79 @@ function searchDepartments(){
  renderDepartments(q ? found : departments);
 }
 </script>
+
+ <script>
+// SARWAM DAILY RASHIFAL
+(function () {
+  const rashifalList = document.getElementById("rashifalList");
+  const rashifalDate = document.getElementById("rashifalDate");
+
+  if (!rashifalList || !rashifalDate) return;
+
+  const rashiya = [
+    "मेष", "वृषभ", "मिथुन", "कर्क",
+    "सिंह", "कन्या", "तुला", "वृश्चिक",
+    "धनु", "मकर", "कुंभ", "मीन"
+  ];
+
+  const sandesh = [
+    "आज नई चीजें सीखने और अपने काम की योजना बनाने के लिए अच्छा दिन है।",
+    "धैर्य रखें और जरूरी कामों को ध्यान से पूरा करें।",
+    "परिवार और मित्रों के साथ बातचीत के लिए समय निकालें।",
+    "अपने लक्ष्य पर ध्यान दें और जल्दबाजी से बचें।",
+    "आज अपनी रचनात्मक सोच को काम में लाने का अवसर मिल सकता है।",
+    "छोटे-छोटे काम पूरे करने से अच्छा महसूस होगा।",
+    "दूसरों की बात ध्यान से सुनें और संतुलित निर्णय लें।",
+    "पुराने अधूरे कामों को व्यवस्थित करने पर ध्यान दें।",
+    "नई जानकारी और अनुभव से कुछ सीखने का मौका मिल सकता है।",
+    "अपने समय का सही उपयोग करें और जरूरी काम पहले करें।",
+    "मित्रों के साथ विचार साझा करना उपयोगी हो सकता है।",
+    "आराम और काम के बीच संतुलन बनाए रखें।"
+  ];
+
+  const aaj = new Date();
+
+  const dateParts = new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(aaj);
+
+  const year = dateParts.find(p => p.type === "year").value;
+  const month = dateParts.find(p => p.type === "month").value;
+  const day = dateParts.find(p => p.type === "day").value;
+
+  const dateKey = year + month + day;
+  const seed = Number(dateKey);
+
+  rashifalDate.textContent =
+    "दिनांक: " + new Intl.DateTimeFormat("hi-IN", {
+      timeZone: "Asia/Kolkata",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }).format(aaj);
+
+  rashifalList.innerHTML = "";
+
+  rashiya.forEach((naam, index) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = naam + " राशि";
+
+    const message = document.createElement("p");
+    message.textContent =
+      sandesh[(seed + index) % sandesh.length];
+
+    card.appendChild(heading);
+    card.appendChild(message);
+    rashifalList.appendChild(card);
+  });
+})();
+</script>
+ 
 </body>
 </html>
