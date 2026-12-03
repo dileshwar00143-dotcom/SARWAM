@@ -123,6 +123,9 @@ footer{background:#102d52;color:#e5edf7;text-align:center;padding:25px;margin-to
   </div>
 <div class="card">
   <h3>🔔 आज के नए अपडेट</h3>
+ <div id="dailyLatestPosts">
+  <p class="small">नए अपडेट लोड हो रहे हैं...</p>
+</div>
   <p>सरकारी नौकरी, नई योजनाएँ, परीक्षा, रिजल्ट और जरूरी घोषणाओं की नवीनतम जानकारी यहाँ देखें।</p>
   <button onclick="document.getElementById('posts').scrollIntoView({behavior:'smooth'})">
     आज के अपडेट पढ़ें
@@ -537,7 +540,34 @@ async function loadPosts(){
   seen.add(key);
   return true;
  });
+const dailyBox=document.getElementById("dailyLatestPosts");
 
+if(dailyBox){
+  dailyBox.innerHTML="";
+  const dailyItems=filtered.slice(0,5);
+
+  if(!dailyItems.length){
+    dailyBox.textContent="अभी कोई नया अपडेट उपलब्ध नहीं है।";
+  }else{
+    dailyItems.forEach(p=>{
+      const item=document.createElement("div");
+      item.className="card";
+
+      const title=document.createElement("h3");
+      title.textContent=p.title_hi||p.title_en||"नई जानकारी";
+
+      const cat=document.createElement("p");
+      cat.className="small";
+      cat.textContent=p.category||"सामान्य";
+
+      const summary=document.createElement("p");
+      summary.textContent=p.summary_hi||p.summary_en||p.content_hi||"";
+
+      item.append(title,cat,summary);
+      dailyBox.appendChild(item);
+    });
+  }
+}
  if(!filtered.length){
   box.innerHTML='<div class="card">अभी कोई प्रकाशित पोस्ट उपलब्ध नहीं है।</div>';
  }
