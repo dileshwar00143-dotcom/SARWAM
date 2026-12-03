@@ -906,11 +906,13 @@ async function refreshAuth(){
  const tools=document.getElementById("adminTools");
  const userName=document.getElementById("userName");
  const userEmail=document.getElementById("userEmail");
+ const dashboard=document.getElementById("userDashboard");
 
  if(!sb){
    auth.textContent="Supabase Publishable Key सेट करना बाकी है।";
    admin.textContent="Supabase सेटअप के बाद एडमिन लॉगिन उपलब्ध होगा।";
    tools.classList.add("hidden");
+  dashboard.classList.add("hidden");
    userName.textContent="लॉगिन के बाद आपका नाम यहाँ दिखेगा।";
    userEmail.textContent="";
    return;
@@ -927,12 +929,14 @@ async function refreshAuth(){
    auth.textContent="अभी लॉगिन नहीं है।";
    admin.textContent="एडमिन उपयोग के लिए Google से लॉगिन करें।";
    tools.classList.add("hidden");
+  dashboard.classList.add("hidden");
    userName.textContent="लॉगिन के बाद आपका नाम यहाँ दिखेगा।";
    userEmail.textContent="";
    return;
  }
 
  const user=session.user;
+ dashboard.classList.remove("hidden");
  const metadata=user.user_metadata||{};
 
  userName.textContent="नाम: "+(
