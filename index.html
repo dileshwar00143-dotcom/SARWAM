@@ -882,15 +882,25 @@ c.append(h,cat,summary,save);
 
   if(ids.includes(p.id)) savedPosts.push(p);
  });
-
  saved.innerHTML="";
+
  if(!savedPosts.length){
   saved.textContent="कोई सेव पोस्ट नहीं।";
  }else{
   savedPosts.forEach(p=>{
-   const d=document.createElement("p");
-   d.textContent=p.title_hi||p.title_en||"जानकारी";
-   saved.appendChild(d);
+   const item=document.createElement("div");
+   item.className="card";
+
+   const title=document.createElement("p");
+   title.textContent=p.title_hi||p.title_en||"जानकारी";
+
+   const remove=document.createElement("button");
+   remove.className="secondary";
+   remove.textContent="★ सेव हटाएँ";
+   remove.onclick=()=>toggleSave(p.id);
+
+   item.append(title,remove);
+   saved.appendChild(item);
   });
  }
 }
