@@ -879,15 +879,63 @@ async function signIn(){
  const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.href.split("#")[0]}});if(error)alert("लॉगिन त्रुटि: "+error.message)
 }
 async function signOut(){if(!sb)return;const {error}=await sb.auth.signOut();if(error)alert(error.message);refreshAuth()}
+
 async function refreshAuth(){
- const auth=document.getElementById("authStatus"),admin=document.getElementById("adminStatus"),tools=document.getElementById("adminTools");
- if(!sb){auth.textContent="Supabase Publishable Key सेट करना बाकी है।";admin.textContent="Supabase सेटअप के बाद एडमिन लॉगिन उपलब्ध होगा।";tools.classList.add("hidden");return}
- const {data:{session}}=await sb.auth.getSession();
- if(!session){auth.textContent="अभी लॉगिन नहीं है।";admin.textContent="एडमिन उपयोग के लिए Google से लॉगिन करें।";tools.classList.add("hidden");return}
- auth.textContent="लॉगिन: "+(session.user.email||"उपयोगकर्ता");
- if(session.user.id===ADMIN_USER_ID){admin.textContent="एडमिन सत्यापित। RLS नीति भी अनुमति जाँचेगी।";tools.classList.remove("hidden");loadPendingPosts();}
- else{admin.textContent="लॉगिन है, लेकिन इस खाते को एडमिन अनुमति नहीं है।";tools.classList.add("hidden")}
+ const auth=document.getElementById("authStatus");
+ const admin=document.getElementById("adminStatus");
+ const tools=document.getElementById("adminTools");
+ const userName=document.getElementById("userName");
+ const userEmail=document.getElementById("userEmail");
+
+ if(!sb){
+   auth.textContent="Supabase Publishable Key सेट करना बाकी है।";
+   admin.textContent="Supabase सेटअप के बाद एडमिन लॉगिन उपलब्ध होगा।";
+   tools.classList.add("hidden");
+   userName.textContent="लॉगिन के बाद आपका नाम यहाँ दिखेगा।";
+   userEmail.textContent="";
+   return;
+ }
+
+ const {data:{session},error}=await sb.auth.getSession();
+
+ if(error){
+   auth.textContent="लॉगिन स्थिति प्राप्त नहीं हो सकी।";
+   return;
+ }
+
+ if(!session){
+   auth.textContent="अभी लॉगिन नहीं है।";
+   admin.textContent="एडमिन उपयोग के लिए Google से लॉगिन करें।";
+   tools.classList.add("hidden");
+   userName.textContent="लॉगिन के बाद आपका नाम यहाँ दिखेगा।";
+   userEmail.textContent="";
+   return;
+ }
+
+ const user=session.user;
+ const metadata=user.user_metadata||{};
+
+ userName.textContent="नाम: "+(
+   metadata.full_name ||
+   metadata.name ||
+   user.email ||
+   "उपयोगकर्ता"
+ );
+
+ userEmail.textContent="ईमेल: "+(user.email||"उपलब्ध नहीं");
+
+ auth.textContent="लॉगिन: "+(user.email||"उपयोगकर्ता");
+
+ if(user.id===ADMIN_USER_ID){
+   admin.textContent="एडमिन सत्यापित। RLS नीति भी अनुमति जाँचेगी।";
+   tools.classList.remove("hidden");
+   loadPendingPosts();
+ }else{
+   admin.textContent="लॉगिन है, लेकिन इस खाते को एडमिन अनुमति नहीं है।";
+   tools.classList.add("hidden");
+ }
 }
+
 async function publishPost(){
  if(!sb)return;const {data:{user}}=await sb.auth.getUser();const msg=document.getElementById("adminMessage");
  if(!user||user.id!==ADMIN_USER_ID){msg.textContent="अनुमति नहीं है।";return}
