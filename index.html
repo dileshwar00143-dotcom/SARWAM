@@ -932,6 +932,7 @@ async function refreshAuth(){
  userEmail.textContent="ईमेल: "+(user.email||"उपलब्ध नहीं");
 
  auth.textContent="लॉगिन: "+(user.email||"उपयोगकर्ता");
+ loadMyQuizScore();
 
  if(user.id===ADMIN_USER_ID){
    admin.textContent="एडमिन सत्यापित। RLS नीति भी अनुमति जाँचेगी।";
