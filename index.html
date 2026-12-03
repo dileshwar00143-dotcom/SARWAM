@@ -650,6 +650,64 @@ async function loadPendingPosts() {
   });
 }
 
+// SARWAM: पोस्ट Approve, Reject या Delete
+async function reviewPost(id, action) {
+  if (!sb) {
+    alert("Supabase कनेक्शन उपलब्ध नहीं है।");
+    return;
+  }
+
+  if (action === "reject" && !confirm("क्या आप इस पोस्ट को Reject करना चाहते हैं?")) return;
+  if (action === "delete" && !confirm("क्या आप इस पोस्ट को हमेशा के लिए Delete करना चाहते हैं?")) return;
+
+  let result;
+
+  if (action === "approve") {
+    result = await sb
+      .from("posts")
+      .update({
+        status: "published",
+        verification_status: "verified",
+        published_at: new Date().toISOString(),
+        updated_at: new Date().toISOString()
+      })
+      .eq("id", id)
+      .select("id")
+      .maybeSingle();
+  } 
+  else if (action === "reject") {
+    result = await sb
+      .from("posts")
+      .update({
+        verification_status: "rejected",
+        updated_at: new Date().toISOString()
+      })
+      .eq("id", id)
+      .select("id")
+      .maybeSingle();
+  } 
+  else if (action === "delete") {
+    result = await sb
+      .from("posts")
+      .delete()
+      .eq("id", id)
+      .select("id")
+      .maybeSingle();
+  }
+
+  if (result.error) {
+    alert("कार्रवाई सफल नहीं हुई: " + result.error.message);
+    return;
+  }
+
+  if (!result.data) {
+    alert("कार्रवाई नहीं हुई। Admin अनुमति और Supabase RLS नीति जाँचें।");
+    return;
+  }
+
+  alert("कार्रवाई सफल हुई।");
+  loadPendingPosts();
+}
 // SARWAM: पोस्ट Approve, Reject और Delete
 async function reviewPost(id, action) {
   if (!sb) {
