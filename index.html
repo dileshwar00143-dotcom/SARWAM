@@ -108,13 +108,11 @@ footer{background:#102d52;color:#e5edf7;text-align:center;padding:25px;margin-to
       <button onclick="document.getElementById('departments').scrollIntoView({behavior:'smooth'})">किसान सेवाएँ</button>
     </div>
 
-<div class="card">
-  <h3>🔮 आज का राशिफल</h3>
-  <p>12 राशियों का दैनिक राशिफल पढ़ें।</p>
-  <button onclick="document.getElementById('rashifal').scrollIntoView({behavior:'smooth'})">
-    राशिफल देखें
-  </button>
-</div>
+    <div class="card">
+      <h3>🔮 आज का राशिफल</h3>
+      <p>12 राशियों का दैनिक राशिफल पढ़ें।</p>
+      <button onclick="document.getElementById('rashifal').scrollIntoView({behavior:'smooth'})">राशिफल देखें</button>
+    </div>
 
     <div class="card">
       <h3>📰 आज की खबरें</h3>
@@ -129,7 +127,17 @@ footer{background:#102d52;color:#e5edf7;text-align:center;padding:25px;margin-to
     </div>
 
   </div>
- 
+
+  <div class="card">
+    <h3>🔔 आज के नए अपडेट</h3>
+    <div id="dailyLatestPosts">
+      <p class="small">नए अपडेट लोड हो रहे हैं...</p>
+    </div>
+    <p>सरकारी नौकरी, नई योजनाएँ, परीक्षा, रिजल्ट और जरूरी घोषणाओं की नवीनतम जानकारी यहाँ देखें।</p>
+    <button onclick="document.getElementById('posts').scrollIntoView({behavior:'smooth'})">आज के अपडेट पढ़ें</button>
+  </div>
+</section>
+
 <!-- DAILY RASHIFAL SECTION -->
 <section class="section" id="rashifal">
   <h2 class="section-title">🔮 आज का राशिफल</h2>
