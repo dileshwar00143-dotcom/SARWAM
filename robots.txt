@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dileshwar00143-dotcom.github.io/SARWAM/sitemap.xml
