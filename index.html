@@ -1303,6 +1303,7 @@ async function saveQuizScore(){
   quizSaved=true;
   message.textContent="आपका स्कोर सफलतापूर्वक सेव हो गया!";
   loadLeaderboard();
+  loadMyQuizScore();
 
  }catch(error){
   message.textContent="त्रुटि: "+error.message;
