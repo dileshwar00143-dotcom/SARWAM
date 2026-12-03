@@ -278,7 +278,40 @@ footer{background:#102d52;color:#e5edf7;text-align:center;padding:25px;margin-to
   </div>
 </section>
 
-  <section class="section" id="community"><h2 class="section-title">👥 समुदाय और उपयोगकर्ता</h2><div class="card"><p>SARWAM पर उपयोगी जानकारी साझा करने से पहले उसके स्रोत की पुष्टि करें। अभी सार्वजनिक पोस्टिंग सुविधा उपलब्ध नहीं है।</p><button onclick="signIn()">Google से लॉगिन करें</button> <button class="secondary" onclick="signOut()">लॉगआउट</button><p id="authStatus" class="small">लॉगिन स्थिति जाँची जा रही है...</p><div id="savedBox"><h3>🔖 सेव की गई पोस्ट</h3><div id="savedList" class="small">कोई सेव पोस्ट नहीं।</div></div></div></section>
+<section class="section" id="community">
+  <h2 class="section-title">👥 मेरा SARWAM डैशबोर्ड</h2>
+
+  <div class="card">
+    <h3>👤 उपयोगकर्ता खाता</h3>
+    <p>अपने खाते में लॉगिन करके अपनी सुविधाएँ देखें।</p>
+
+    <button onclick="signIn()">Google से लॉगिन करें</button>
+    <button class="secondary" onclick="signOut()">लॉगआउट</button>
+
+    <p id="authStatus" class="small">
+      लॉगिन स्थिति जाँची जा रही है...
+    </p>
+
+    <div id="userDashboard" class="card">
+      <h3>📋 मेरी प्रोफाइल</h3>
+      <p id="userName">लॉगिन के बाद आपका नाम यहाँ दिखेगा।</p>
+      <p id="userEmail" class="small"></p>
+
+      <h3>⭐ Membership Status</h3>
+      <p><strong>Free Member</strong></p>
+      <p class="small">
+        आप SARWAM की निःशुल्क सुविधाओं का उपयोग कर सकते हैं।
+      </p>
+    </div>
+
+    <div id="savedBox">
+      <h3>🔖 सेव की गई पोस्ट</h3>
+      <div id="savedList" class="small">
+        कोई सेव पोस्ट नहीं।
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="section" id="contact">
   <h2 class="section-title">📩 संपर्क करें और सुझाव दें</h2>
