@@ -1339,7 +1339,8 @@ async function loadLeaderboard(){
   box.appendChild(p);
  });
 }
- async function loadMyQuizScore(){
+
+async function loadMyQuizScore(){
  const box=document.getElementById("myQuizScore");
  if(!box)return;
 
@@ -1348,9 +1349,9 @@ async function loadLeaderboard(){
   return;
  }
 
- const {data:{session}}=await sb.auth.getSession();
+ const {data:{session},error:authError}=await sb.auth.getSession();
 
- if(!session){
+ if(authError || !session){
   box.textContent="अपना स्कोर देखने के लिए Google से लॉगिन करें।";
   return;
  }
@@ -1372,7 +1373,18 @@ async function loadLeaderboard(){
   return;
  }
 
+ const total=data.length;
+ const average=data.reduce((sum,item)=>sum+Number(item.score),0)/total;
+
  box.innerHTML="";
+
+ const summary=document.createElement("p");
+ summary.textContent=`कुल Quiz: ${total} | औसत स्कोर: ${average.toFixed(1)}/10`;
+ box.appendChild(summary);
+
+ const heading=document.createElement("h4");
+ heading.textContent="📅 पिछले Quiz";
+ box.appendChild(heading);
 
  data.forEach((item,index)=>{
   const p=document.createElement("p");
@@ -1380,6 +1392,7 @@ async function loadLeaderboard(){
   box.appendChild(p);
  });
 }
+
 document.getElementById("year").textContent=new Date().getFullYear();
 renderDepartments();renderFeaturedSchemes();loadNews();loadPosts();loadLeaderboard();refreshAuth();
 if(sb){sb.auth.onAuthStateChange(()=>{refreshAuth();loadPosts()})}
