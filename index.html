@@ -709,55 +709,6 @@ async function reviewPost(id, action) {
   loadPendingPosts();
 }
 // SARWAM: पोस्ट Approve, Reject और Delete
-async function reviewPost(id, action) {
-  if (!sb) {
-    alert("Supabase कनेक्शन उपलब्ध नहीं है।");
-    return;
-  }
-
-  if (!confirm("क्या आप यह कार्रवाई करना चाहते हैं?")) return;
-
-  let result;
-
-  if (action === "approve") {
-    result = await sb
-      .from("posts")
-      .update({
-        status: "published",
-        verification_status: "verified",
-        published_at: new Date().toISOString()
-      })
-      .eq("id", id)
-      .eq("status", "draft");
-  } 
-  else if (action === "reject") {
-    result = await sb
-      .from("posts")
-      .update({
-        verification_status: "rejected"
-      })
-      .eq("id", id)
-      .eq("status", "draft");
-  } 
-  else if (action === "delete") {
-    result = await sb
-      .from("posts")
-      .delete()
-      .eq("id", id)
-      .eq("status", "draft");
-  } 
-  else {
-    return;
-  }
-
-  if (result.error) {
-    alert("कार्रवाई सफल नहीं हुई: " + result.error.message);
-    return;
-  }
-
-  alert("कार्रवाई पूरी हुई।");
-  loadPendingPosts();
-}
 const quizQuestions = [
  {q:"भारत की राजधानी क्या है?",o:["मुंबई","नई दिल्ली","कोलकाता","चेन्नई"],a:1},
  {q:"भारत का राष्ट्रीय पशु कौन है?",o:["शेर","हाथी","बाघ","घोड़ा"],a:2},
