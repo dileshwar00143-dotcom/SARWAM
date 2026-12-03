@@ -592,30 +592,36 @@ async function loadPosts(){
   seen.add(key);
   return true;
  });
-const dailyBox=document.getElementById("dailyLatestPosts");
+const dailyBox = document.getElementById("dailyLatestPosts");
 
-if(dailyBox){
-  dailyBox.innerHTML="";
-  const dailyItems=filtered.slice(0,5);
+if (dailyBox) {
+  dailyBox.innerHTML = "";
 
-  if(!dailyItems.length){
-    dailyBox.textContent="अभी कोई नया अपडेट उपलब्ध नहीं है।";
-  }else{
-    dailyItems.forEach(p=>{
-      const item=document.createElement("div");
-      item.className="card";
+  const dailyItems = [...filtered]
+    .sort((a, b) => {
+      return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+    })
+    .slice(0, 5);
 
-      const title=document.createElement("h3");
-      title.textContent=p.title_hi||p.title_en||"नई जानकारी";
+  if (!dailyItems.length) {
+    dailyBox.textContent = "अभी कोई नया अपडेट उपलब्ध नहीं है।";
+  } else {
+    dailyItems.forEach(p => {
+      const item = document.createElement("div");
+      item.className = "card";
 
-      const cat=document.createElement("p");
-      cat.className="small";
-      cat.textContent=p.category||"सामान्य";
+      const title = document.createElement("h3");
+      title.textContent = p.title_hi || p.title_en || "नई जानकारी";
 
-      const summary=document.createElement("p");
-      summary.textContent=p.summary_hi||p.summary_en||p.content_hi||"";
+      const cat = document.createElement("p");
+      cat.className = "small";
+      cat.textContent = p.category || "सामान्य";
 
-      item.append(title,cat,summary);
+      const summary = document.createElement("p");
+      summary.textContent =
+        p.summary_hi || p.summary_en || p.content_hi || "";
+
+      item.append(title, cat, summary);
       dailyBox.appendChild(item);
     });
   }
