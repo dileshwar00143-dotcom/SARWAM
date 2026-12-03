@@ -72,7 +72,63 @@ footer{background:#102d52;color:#e5edf7;text-align:center;padding:25px;margin-to
   <div class="search"><input id="searchInput" type="search" placeholder="योजना, नौकरी, शिक्षा या विभाग खोजें..." oninput="searchDepartments()"><button class="gold" onclick="searchDepartments()">खोजें</button></div>
  </section>
  <div class="container">
-  <section class="section"><h2 class="section-title">🔴 आज की ताजा जानकारी</h2><div class="card"><p>सरकारी योजनाओं, भर्तियों और घोषणाओं की जानकारी के लिए संबंधित आधिकारिक वेबसाइट देखें। आवेदन से पहले मूल अधिसूचना जाँचें।</p></div></section>
+
+<section class="section" id="dailyHub">
+  <h2 class="section-title">☀️ आज का SARWAM</h2>
+
+  <div class="card">
+    <h3>हर दिन, आपके काम की जानकारी</h3>
+    <p>नौकरी, सरकारी योजनाएँ, शिक्षा, किसान और जरूरी सेवाओं की उपयोगी जानकारी एक ही जगह पाएँ।</p>
+    <p class="small">जानकारी की पुष्टि संबंधित आधिकारिक स्रोत से जरूर करें।</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>💼 आज की नौकरियाँ</h3>
+      <p>नई भर्तियाँ, आवेदन की तारीख और रोजगार अपडेट देखें।</p>
+      <button onclick="document.getElementById('posts').scrollIntoView({behavior:'smooth'})">नौकरी देखें</button>
+    </div>
+
+    <div class="card">
+      <h3>🏛️ सरकारी योजनाएँ</h3>
+      <p>योजनाओं की पात्रता, लाभ और आवेदन की जानकारी पाएँ।</p>
+      <button onclick="document.getElementById('schemes').scrollIntoView({behavior:'smooth'})">योजनाएँ देखें</button>
+    </div>
+
+    <div class="card">
+      <h3>🎓 शिक्षा और रिजल्ट</h3>
+      <p>परीक्षा, प्रवेश, छात्रवृत्ति और रिजल्ट अपडेट देखें।</p>
+      <button onclick="document.getElementById('departments').scrollIntoView({behavior:'smooth'})">शिक्षा जानकारी</button>
+    </div>
+
+    <div class="card">
+      <h3>🌾 किसान जानकारी</h3>
+      <p>कृषि योजनाएँ, खेती और किसान सेवाओं की जानकारी पाएँ।</p>
+      <button onclick="document.getElementById('departments').scrollIntoView({behavior:'smooth'})">किसान सेवाएँ</button>
+    </div>
+
+    <div class="card">
+      <h3>📰 आज की खबरें</h3>
+      <p>महत्वपूर्ण समाचार और उनके मूल स्रोत देखें।</p>
+      <button onclick="document.getElementById('news').scrollIntoView({behavior:'smooth'})">खबरें पढ़ें</button>
+    </div>
+
+    <div class="card">
+      <h3>📌 सभी विभाग</h3>
+      <p>भारत के प्रमुख विभागों और उनकी आधिकारिक सेवाओं तक पहुँचें।</p>
+      <button onclick="document.getElementById('departments').scrollIntoView({behavior:'smooth'})">विभाग देखें</button>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <h3>🔔 SARWAM का दैनिक अपडेट</h3>
+    <p>नई जानकारी प्रकाशित होने पर यहाँ उपलब्ध पोस्ट देखें।</p>
+    <button onclick="document.getElementById('posts').scrollIntoView({behavior:'smooth'})">नए अपडेट देखें</button>
+  </div>
+</section>
+
   <section class="section" id="news"><h2 class="section-title">📰 आज की खबरें</h2><div class="card" id="newsList">समाचार लोड हो रहे हैं...</div><p class="small">समाचार API की उपलब्धता पर निर्भर हैं। मूल स्रोत से पुष्टि करें।</p></section>
   <section class="section" id="posts"><h2 class="section-title">📢 SARWAM जानकारी पोस्ट</h2><div class="grid" id="postList"><div class="card">प्रकाशित पोस्ट लोड हो रही हैं...</div></div></section>
   <section class="section" id="schemes"><h2 class="section-title">⭐ प्रमुख योजनाएँ और सरकारी सेवाएँ</h2><div class="grid" id="featuredSchemes"></div></section>
