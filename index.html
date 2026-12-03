@@ -304,6 +304,13 @@ footer{background:#102d52;color:#e5edf7;text-align:center;padding:25px;margin-to
       </p>
     </div>
 
+<div class="card">
+  <h3>🏆 मेरा Quiz Performance</h3>
+  <div id="myQuizScore" class="small">
+    लॉगिन करने के बाद आपका स्कोर दिखेगा।
+  </div>
+</div>
+
     <div id="savedBox">
       <h3>🔖 सेव की गई पोस्ट</h3>
       <div id="savedList" class="small">
@@ -1315,6 +1322,47 @@ async function loadLeaderboard(){
  data.forEach((item,index)=>{
   const p=document.createElement("p");
   p.textContent=`${index+1}. ${item.player_name} — ${item.score}/10`;
+  box.appendChild(p);
+ });
+}
+ async function loadMyQuizScore(){
+ const box=document.getElementById("myQuizScore");
+ if(!box)return;
+
+ if(!sb){
+  box.textContent="Supabase कनेक्शन उपलब्ध नहीं है।";
+  return;
+ }
+
+ const {data:{session}}=await sb.auth.getSession();
+
+ if(!session){
+  box.textContent="अपना स्कोर देखने के लिए Google से लॉगिन करें।";
+  return;
+ }
+
+ const {data,error}=await sb
+  .from("quiz_scores")
+  .select("score,quiz_date,created_at")
+  .eq("user_id",session.user.id)
+  .order("created_at",{ascending:false})
+  .limit(10);
+
+ if(error){
+  box.textContent="स्कोर लोड नहीं हो सका।";
+  return;
+ }
+
+ if(!data || data.length===0){
+  box.textContent="अभी आपका कोई Quiz Score उपलब्ध नहीं है।";
+  return;
+ }
+
+ box.innerHTML="";
+
+ data.forEach((item,index)=>{
+  const p=document.createElement("p");
+  p.textContent=`${index+1}. ${item.quiz_date} — ${item.score}/10`;
   box.appendChild(p);
  });
 }
